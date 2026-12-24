@@ -5,6 +5,7 @@ coverage
 *.local
 dev-server.log
 preview.log
+.netlify
 .env
 .env.*
 !.env.example

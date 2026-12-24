@@ -4,6 +4,8 @@ A production-style e-commerce storefront built with **React, TypeScript and Vite
 
 **Live demo:** https://northstar-storefront.netlify.app
 
+**GitHub Pages mirror:** https://akshay6079mali-web.github.io/northstar-storefront/
+
 **Demo account:** `demo@northstar.co` · `demo1234` (or create a new account — everything persists in `localStorage`)
 
 ---
@@ -103,8 +105,15 @@ The suite covers cart totals (subtotal, 8% tax, free-shipping threshold, line to
 
 ## Deployment
 
-The repository is ready to deploy as a static SPA. Configs are included for both providers; choose one.
-The live demo is hosted on Netlify.
+The repository is ready to deploy as a static SPA. The live demo is hosted on Netlify, and every push to `main` also publishes an automatic mirror to GitHub Pages.
+
+### GitHub Pages (automatic mirror)
+
+Every push to `main` runs `.github/workflows/deploy-pages.yml`, which builds the app for the `/northstar-storefront/` sub-path, adds a `404.html` SPA fallback for deep links, and publishes `dist/` to GitHub Pages.
+
+- URL: <https://akshay6079mali-web.github.io/northstar-storefront/>
+- GitHub Pages has no server-side rewrites, so `index.html` is copied to `404.html` — deep links like `/products/grove-floor-lamp` still open correctly.
+- Sub-path support lives in code: `vite.config.ts` reads `BASE_PATH`, `ProductImage` resolves asset paths through `assetUrl()` in `src/lib/images.ts`, and `BrowserRouter` takes its `basename` from `import.meta.env.BASE_URL`. With `BASE_PATH` unset the build targets `/` (Netlify/Vercel/local).
 
 ### Netlify
 
@@ -126,7 +135,7 @@ Or from the CLI: `npx vercel --prod`.
 
 ### CI
 
-`.github/workflows/ci.yml` runs lint, tests and a production build on every push to `main` and on pull requests.
+`.github/workflows/ci.yml` runs lint, tests and a production build on every push to `main` and on pull requests, alongside the GitHub Pages deployment workflow.
 
 ## Roadmap
 

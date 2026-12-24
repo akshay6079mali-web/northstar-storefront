@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { ImageOff } from 'lucide-react';
+import { assetUrl } from '@/lib/images';
 import { cn } from '@/lib/utils';
 
 interface ProductImageProps {
@@ -38,18 +39,19 @@ export function ProductImage({
 }: ProductImageProps) {
   const [failedSrc, setFailedSrc] = useState<string | null>(null);
   const [retryCount, setRetryCount] = useState(0);
+  const baseSrc = src ? assetUrl(src) : src;
 
   useEffect(() => {
     setFailedSrc(null);
     setRetryCount(0);
-  }, [src]);
+  }, [baseSrc]);
 
   const resolvedSrc =
-    src && retryCount > 0
-      ? `${src}${src.includes('?') ? '&' : '?'}retry=${retryCount}`
-      : src;
+    baseSrc && retryCount > 0
+      ? `${baseSrc}${baseSrc.includes('?') ? '&' : '?'}retry=${retryCount}`
+      : baseSrc;
 
-  if (!resolvedSrc || failedSrc === src) {
+  if (!resolvedSrc || failedSrc === baseSrc) {
     return (
       <div
         role={alt ? 'img' : undefined}
@@ -87,7 +89,7 @@ export function ProductImage({
         if (retryCount < 1) {
           setRetryCount((count) => count + 1);
         } else {
-          setFailedSrc(src ?? null);
+          setFailedSrc(baseSrc ?? null);
         }
       }}
       onLoad={() => setFailedSrc(null)}

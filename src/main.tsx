@@ -22,11 +22,17 @@ if (!rootElement) {
   throw new Error('Root element was not found.');
 }
 
+// "/" locally and on root domains; "/northstar-storefront" on GitHub Pages project sites.
+const basename = import.meta.env.BASE_URL.replace(/\/+$/, '') || '/';
+
 createRoot(rootElement).render(
   <StrictMode>
     <ErrorBoundary>
       <QueryClientProvider client={queryClient}>
-        <BrowserRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
+        <BrowserRouter
+          basename={basename}
+          future={{ v7_startTransition: true, v7_relativeSplatPath: true }}
+        >
           <App />
         </BrowserRouter>
       </QueryClientProvider>
