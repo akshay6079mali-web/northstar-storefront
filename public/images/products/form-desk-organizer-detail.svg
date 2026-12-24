@@ -1,0 +1,9 @@
+<svg width="800" height="800" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" role="img" aria-label="Form Desk Organizer product illustration">
+  <title>Form Desk Organizer</title>
+  <rect width="800" height="800" fill="#c89073"/>
+  
+  <g transform="translate(-140 -190) scale(1.35)">
+    <rect x="270" y="355" width="260" height="165" rx="18" fill="#c89073"/><path d="M400 355v165" stroke="#c89073" stroke-width="8"/><rect x="300" y="300" width="20" height="140" rx="10" fill="#46352c" opacity=".55"/><rect x="340" y="270" width="20" height="170" rx="10" fill="#79513d" opacity=".6"/><path d="M285 540h230" stroke="#46352c" stroke-width="10" stroke-linecap="round" opacity=".35"/>
+  </g>
+  <rect x="30" y="30" width="740" height="740" fill="none" stroke="#46352c" stroke-opacity=".08"/>
+</svg>

@@ -1,0 +1,9 @@
+<svg width="800" height="800" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" role="img" aria-label="Field Notes Journal product illustration">
+  <title>Field Notes Journal</title>
+  <rect width="800" height="800" fill="#eceee9"/>
+  <circle cx="620" cy="700" r="120" fill="#b9c0b7" opacity=".4"/>
+  <g transform="translate(0 0) scale(1)">
+    <rect x="270" y="285" width="260" height="350" rx="12" fill="#879388"/><rect x="290" y="285" width="22" height="350" fill="#b9c0b7"/><path d="M350 355h135M350 390h135M350 425h95" stroke="#eceee9" stroke-width="6" opacity=".55"/><path d="M395 285v350" stroke="#333b34" stroke-width="2" opacity=".15"/><path d="M450 285v350" stroke="#333b34" stroke-width="2" opacity=".15"/>
+  </g>
+  <rect x="30" y="30" width="740" height="740" fill="none" stroke="#333b34" stroke-opacity=".08"/>
+</svg>

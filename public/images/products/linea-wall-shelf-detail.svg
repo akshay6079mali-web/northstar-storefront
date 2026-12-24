@@ -1,0 +1,9 @@
+<svg width="800" height="800" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" role="img" aria-label="Linea Wall Shelf product illustration">
+  <title>Linea Wall Shelf</title>
+  <rect width="800" height="800" fill="#c2a27b"/>
+  
+  <g transform="translate(-140 -190) scale(1.35)">
+    <path d="M270 310h340M252 560h396" stroke="#3c3025" stroke-width="16"/><path d="M290 315v245M560 315v245" stroke="#3c3025" stroke-width="7" opacity=".55"/><rect x="340" y="230" width="41" height="70" rx="4" fill="#8b6844"/><circle cx="460" cy="255" r="38" fill="#c2a27b"/>
+  </g>
+  <rect x="30" y="30" width="740" height="740" fill="none" stroke="#3c3025" stroke-opacity=".08"/>
+</svg>

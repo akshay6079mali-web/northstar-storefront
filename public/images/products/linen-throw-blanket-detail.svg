@@ -1,0 +1,9 @@
+<svg width="800" height="800" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" role="img" aria-label="Linen Throw Blanket product illustration">
+  <title>Linen Throw Blanket</title>
+  <rect width="800" height="800" fill="#c9c0b2"/>
+  
+  <g transform="translate(-140 -190) scale(1.35)">
+    <path d="M260 300c40-20 80-20 120 0s80 20 120 0 80-20 120 0v340c-40-20-80-20-120 0s-80 20-120 0-80-20-120 0z" fill="#ded6ca"/><path d="M290 350c35-15 70-15 105 0s70 15 105 0" fill="none" stroke="#473f36" stroke-width="4" opacity=".35"/><path d="M290 390c35-15 70-15 105 0s70 15 105 0" fill="none" stroke="#473f36" stroke-width="4" opacity=".35"/><path d="M290 430c35-15 70-15 105 0s70 15 105 0" fill="none" stroke="#473f36" stroke-width="4" opacity=".35"/>
+  </g>
+  <rect x="30" y="30" width="740" height="740" fill="none" stroke="#473f36" stroke-opacity=".08"/>
+</svg>

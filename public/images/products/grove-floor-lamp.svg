@@ -1,0 +1,9 @@
+<svg width="800" height="800" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" role="img" aria-label="Grove Floor Lamp product illustration">
+  <title>Grove Floor Lamp</title>
+  <rect width="800" height="800" fill="#f0ece4"/>
+  
+  <g transform="translate(0 0) scale(1)">
+    <path d="M400 250c0-85 55-120 120-120s120 35 120 120" fill="none" stroke="#4c4336" stroke-width="8"/><path d="M520 250h120" stroke="#4c4336" stroke-width="8"/><path d="M400 250v255" stroke="#4c4336" stroke-width="14"/><path d="M318 520h164" stroke="#4c4336" stroke-width="14" stroke-linecap="round"/><path d="M450 265h140l-35-95H485z" fill="#f7f2e8" opacity=".7"/>
+  </g>
+  <rect x="30" y="30" width="740" height="740" fill="none" stroke="#4c4336" stroke-opacity=".08"/>
+</svg>

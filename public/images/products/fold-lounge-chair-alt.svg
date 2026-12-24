@@ -1,0 +1,9 @@
+<svg width="800" height="800" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" role="img" aria-label="Fold Lounge Chair product illustration">
+  <title>Fold Lounge Chair</title>
+  <rect width="800" height="800" fill="#ebe9e2"/>
+  <circle cx="190" cy="700" r="120" fill="#8b6844" opacity=".4"/>
+  <g transform="translate(0 0) scale(1)">
+    <path d="M275 450c0-80 45-180 125-180s120 55 120 150l-35 190h-85l-15-150-20 150h-75z" fill="#c2a27b"/><path d="M315 280c40-50 120-65 165-25" stroke="#3c3025" stroke-width="8" fill="none" opacity=".5"/><path d="M300 510l-50 180M440 510l50 180" stroke="#3c3025" stroke-width="14" stroke-linecap="round" opacity=".8"/>
+  </g>
+  <rect x="30" y="30" width="740" height="740" fill="none" stroke="#3c3025" stroke-opacity=".08"/>
+</svg>

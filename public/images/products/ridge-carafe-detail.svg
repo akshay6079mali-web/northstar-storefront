@@ -1,0 +1,9 @@
+<svg width="800" height="800" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" role="img" aria-label="Ridge Carafe product illustration">
+  <title>Ridge Carafe</title>
+  <rect width="800" height="800" fill="#cbd3c7"/>
+  
+  <g transform="translate(-140 -190) scale(1.35)">
+    <path d="M330 300h140l-16 315c-2 30-106 30-108 0z" fill="#e1e5dd" stroke="#3f4a42" stroke-width="5"/><path d="M348 288h104v45H348z" fill="#cbd3c7"/><path d="M360 560h80" stroke="#3f4a42" stroke-width="4" opacity=".35"/><ellipse cx="400" cy="650" rx="113" ry="19" fill="#cbd3c7" opacity=".5"/>
+  </g>
+  <rect x="30" y="30" width="740" height="740" fill="none" stroke="#3f4a42" stroke-opacity=".08"/>
+</svg>

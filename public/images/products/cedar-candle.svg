@@ -1,0 +1,9 @@
+<svg width="800" height="800" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" role="img" aria-label="Cedar Candle product illustration">
+  <title>Cedar Candle</title>
+  <rect width="800" height="800" fill="#f2ece7"/>
+  
+  <g transform="translate(0 0) scale(1)">
+    <path d="M320 390h160l-18 180c-3 28-121 28-124 0z" fill="#c89073"/><path d="M320 390h160v25H320z" fill="#e2b69e"/><path d="M400 390V300c0-25 20-30 40-40" stroke="#46352c" stroke-width="5" fill="none" opacity=".4"/><path d="M400 300c16-22 35-22 46-10" fill="none" stroke="#46352c" stroke-width="5" opacity=".4"/><ellipse cx="400" cy="588" rx="92" ry="20" fill="#f2ece7" opacity=".7"/>
+  </g>
+  <rect x="30" y="30" width="740" height="740" fill="none" stroke="#46352c" stroke-opacity=".08"/>
+</svg>

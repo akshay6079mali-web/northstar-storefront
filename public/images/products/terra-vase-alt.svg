@@ -1,0 +1,9 @@
+<svg width="800" height="800" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" role="img" aria-label="Terra Vase product illustration">
+  <title>Terra Vase</title>
+  <rect width="800" height="800" fill="#f2ece7"/>
+  <circle cx="620" cy="700" r="120" fill="#e2b69e" opacity=".4"/>
+  <g transform="translate(0 0) scale(1)">
+    <path d="M325 330c0-50 30-80 75-80s75 30 75 80v210c0 60-30 100-75 100s-75-40-75-100z" fill="#c89073"/><path d="M360 250c0-35 80-35 80 0v40h-80z" fill="#e2b69e"/><path d="M355 465c35-12 55-8 90 3" stroke="#46352c" stroke-width="4" opacity=".25" fill="none"/><ellipse cx="400" cy="650" rx="125" ry="25" fill="#79513d" opacity=".2"/>
+  </g>
+  <rect x="30" y="30" width="740" height="740" fill="none" stroke="#46352c" stroke-opacity=".08"/>
+</svg>

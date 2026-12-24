@@ -1,0 +1,9 @@
+<svg width="800" height="800" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" role="img" aria-label="Loop Cushion product illustration">
+  <title>Loop Cushion</title>
+  <rect width="800" height="800" fill="#f0ede8"/>
+  
+  <g transform="translate(0 0) scale(1)">
+    <path d="M310 330c0-55 40-100 90-100s90 45 90 100v150c0 55-40 100-90 100s-90-45-90-100z" fill="#ded6ca"/><path d="M400 235c-50 0-65 55-25 75s55 55 25 75-55 55 0 75" fill="none" stroke="#473f36" stroke-width="4" opacity=".35"/><path d="M325 610h150" stroke="#473f36" stroke-width="14" stroke-linecap="round" opacity=".25"/>
+  </g>
+  <rect x="30" y="30" width="740" height="740" fill="none" stroke="#473f36" stroke-opacity=".08"/>
+</svg>

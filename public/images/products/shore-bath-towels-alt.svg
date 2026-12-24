@@ -1,0 +1,9 @@
+<svg width="800" height="800" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" role="img" aria-label="Shore Bath Towels product illustration">
+  <title>Shore Bath Towels</title>
+  <rect width="800" height="800" fill="#f0ede8"/>
+  <circle cx="190" cy="220" r="120" fill="#ded6ca" opacity=".4"/>
+  <g transform="translate(0 0) scale(1)">
+    <rect x="245" y="255" width="310" height="335" rx="20" fill="#ded6ca"/><path d="M285 295h230M285 345h230M285 395h230M285 445h230" stroke="#473f36" stroke-width="8" opacity=".18"/><path d="M285 505h160" stroke="#c9c0b2" stroke-width="18" stroke-linecap="round"/><ellipse cx="400" cy="640" rx="150" ry="24" fill="#c9c0b2" opacity=".45"/>
+  </g>
+  <rect x="30" y="30" width="740" height="740" fill="none" stroke="#473f36" stroke-opacity=".08"/>
+</svg>

@@ -1,0 +1,9 @@
+<svg width="800" height="800" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" role="img" aria-label="Pebble Stool product illustration">
+  <title>Pebble Stool</title>
+  <rect width="800" height="800" fill="#c2a27b"/>
+  
+  <g transform="translate(-140 -190) scale(1.35)">
+    <path d="M310 380c0-45 40-80 90-80s90 35 90 80v150c0 45-40 80-90 80s-90-35-90-80z" fill="#c2a27b"/><ellipse cx="400" cy="380" rx="90" ry="28" fill="#8b6844"/><path d="M340 600l-25 115M460 600l25 115" stroke="#3c3025" stroke-width="12" stroke-linecap="round"/>
+  </g>
+  <rect x="30" y="30" width="740" height="740" fill="none" stroke="#3c3025" stroke-opacity=".08"/>
+</svg>

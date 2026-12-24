@@ -1,0 +1,9 @@
+<svg width="800" height="800" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" role="img" aria-label="Daily Flatware Set product illustration">
+  <title>Daily Flatware Set</title>
+  <rect width="800" height="800" fill="#eef0eb"/>
+  <circle cx="190" cy="700" r="120" fill="#e1e5dd" opacity=".4"/>
+  <g transform="translate(0 0) scale(1)">
+    <g transform="rotate(-8 400 420)"><path d="M350 250h62v310h-62z" fill="#e1e5dd"/><path d="M350 250c0-30 62-30 62 0z" fill="#cbd3c7"/><path d="M438 260h48v300h-48z" fill="#cbd3c7"/></g><g transform="rotate(6 500 420)" opacity=".7"><path d="M500 280h44v280h-44z" fill="#e1e5dd"/></g>
+  </g>
+  <rect x="30" y="30" width="740" height="740" fill="none" stroke="#3f4a42" stroke-opacity=".08"/>
+</svg>

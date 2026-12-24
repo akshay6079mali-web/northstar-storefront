@@ -1,0 +1,50 @@
+[
+  {
+    "id": "cat_lighting",
+    "slug": "lighting",
+    "name": "Lighting",
+    "description": "Warm, considered light for every room.",
+    "productCount": 4,
+    "image": "/images/categories/lighting.jpg"
+  },
+  {
+    "id": "cat_furniture",
+    "slug": "furniture",
+    "name": "Furniture",
+    "description": "Honest materials, built to last.",
+    "productCount": 4,
+    "image": "/images/products/koto-oak-side-table.jpg"
+  },
+  {
+    "id": "cat_tableware",
+    "slug": "tableware",
+    "name": "Tableware",
+    "description": "Everyday pieces for shared tables.",
+    "productCount": 4,
+    "image": "/images/products/stoneware-dinner-set.jpg"
+  },
+  {
+    "id": "cat_textiles",
+    "slug": "textiles",
+    "name": "Textiles",
+    "description": "Softness with a lighter footprint.",
+    "productCount": 4,
+    "image": "/images/products/linen-throw-blanket.jpg"
+  },
+  {
+    "id": "cat_objects",
+    "slug": "objects",
+    "name": "Objects",
+    "description": "Small things that make a home.",
+    "productCount": 4,
+    "image": "/images/products/terra-vase.jpg"
+  },
+  {
+    "id": "cat_stationery",
+    "slug": "stationery",
+    "name": "Stationery",
+    "description": "Tools for thinking on paper.",
+    "productCount": 4,
+    "image": "/images/products/studio-pen-set.jpg"
+  }
+]

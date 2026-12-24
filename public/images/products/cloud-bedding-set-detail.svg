@@ -1,0 +1,9 @@
+<svg width="800" height="800" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" role="img" aria-label="Cloud Bedding Set product illustration">
+  <title>Cloud Bedding Set</title>
+  <rect width="800" height="800" fill="#c9c0b2"/>
+  
+  <g transform="translate(-140 -190) scale(1.35)">
+    <rect x="240" y="270" width="320" height="360" rx="28" fill="#ded6ca"/><path d="M240 380h320" stroke="#473f36" stroke-width="3" opacity=".28"/><path d="M240 460h320" stroke="#473f36" stroke-width="3" opacity=".28"/><rect x="280" y="220" width="240" height="90" rx="20" fill="#c9c0b2"/><path d="M360 220v90M440 220v90" stroke="#c9c0b2" stroke-width="10" opacity=".6"/>
+  </g>
+  <rect x="30" y="30" width="740" height="740" fill="none" stroke="#473f36" stroke-opacity=".08"/>
+</svg>

@@ -1,0 +1,135 @@
+# Northstar — Considered Goods Storefront
+
+A production-style e-commerce storefront built with **React, TypeScript and Vite**. It covers the full shopping journey — discover, search, add to bag, sign in, check out and track orders — on top of a typed service layer that can switch from mock data to a real REST backend with a single environment variable.
+
+**Live demo:** _add your Vercel / Netlify URL here_
+
+**Demo account:** `demo@northstar.co` · `demo1234` (or create a new account — everything persists in `localStorage`)
+
+---
+
+## Highlights
+
+- **Storefront** — editorial home page with hero, category tiles, featured products and new arrivals.
+- **Catalogue** — search, category filter, price bands, sorting (newest, price, rating) and pagination, all driven by URL query params so views are shareable and survive refresh.
+- **Product detail** — gallery, highlights, pricing with discount, rating, stock state, related products and quantity picker.
+- **Cart** — slide-over cart drawer plus full cart page, quantity controls, line totals, 8% tax and free shipping over $75.
+- **Auth** — login / register with schema validation, persisted session, and protected routes (`RequireAuth`) that redirect back after sign-in.
+- **Checkout** — two-step flow (address → payment) validated with Zod, order placement with loading state, and an order confirmation page.
+- **Account & orders** — order history with seeded demo orders for the demo user, order detail view and profile page.
+- **Polish** — skeleton loaders, empty/error states with retry, toast notifications, toast + cart drawers, error boundary, skip-to-content link, responsive layout and route-level code splitting.
+- **Mock ↔ HTTP switch** — UI talks only to typed service contracts. Flip `VITE_USE_MOCK=false` and point `VITE_API_BASE_URL` at a backend; the HTTP adapters are already scaffolded.
+
+## Tech stack
+
+| Area | Choice |
+| --- | --- |
+| UI | React 18, TypeScript 5, Tailwind CSS 3, lucide-react |
+| Build | Vite 5 |
+| Routing | React Router 6 |
+| Server state | TanStack Query 5 |
+| Client state | Zustand 4 (`persist` middleware for cart, auth, orders) |
+| Forms | React Hook Form + Zod |
+| Testing | Vitest + jsdom |
+| Quality | ESLint, Prettier, TypeScript strict mode |
+
+## Getting started
+
+```bash
+# 1. Install dependencies
+npm install
+
+# 2. Create your local env file (defaults to mock mode)
+cp .env.example .env
+
+# 3. Start the dev server
+npm run dev
+```
+
+Open <http://localhost:5173>.
+
+### Scripts
+
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Start the Vite dev server with HMR |
+| `npm run build` | Type-check (`tsc --noEmit`) and produce a production build in `dist/` |
+| `npm run preview` | Serve the production build locally |
+| `npm test` | Run the Vitest suite once |
+| `npm run test:watch` | Run tests in watch mode |
+| `npm run lint` | ESLint with zero warnings allowed |
+| `npm run format` | Format the codebase with Prettier |
+
+### Environment variables
+
+| Variable | Default | Description |
+| --- | --- | --- |
+| `VITE_USE_MOCK` | `true` | Use the in-browser mock services. Set to `false` to call a real API |
+| `VITE_API_BASE_URL` | _(empty)_ | Base URL of the backend when `VITE_USE_MOCK=false` |
+
+## Project structure
+
+```text
+src/
+├── app/            # App shell, routes, layout, error boundary, auth guard
+├── components/     # Design-system pieces (ui/), layout, cart, product
+├── features/       # Feature hooks & components (auth, cart, checkout, orders, products)
+├── hooks/          # Shared hooks (page title, UI store helpers)
+├── lib/            # Pure helpers: cart math, image helpers, formatting, redirects
+├── pages/          # Route-level screens (lazy-loaded except Home)
+├── services/
+│   ├── contracts.ts        # Shared domain types
+│   ├── index.ts            # Integration seam: picks mock or HTTP adapter
+│   ├── api/                # REST adapters + fetch client (auth header, errors)
+│   └── mock/               # In-browser mock API backed by JSON seed data
+├── store/          # Zustand stores (cart, auth, UI)
+└── test/           # Vitest setup
+```
+
+### Architecture notes
+
+- **One integration seam.** Components and hooks import services from `@/services` only. `services/index.ts` returns either the mock adapter or the HTTP adapter based on `VITE_USE_MOCK`, so migrating to a real backend never touches UI code.
+- **Server state vs. client state.** Remote data (products, categories, orders) is fetched and cached with TanStack Query; local session state (cart, auth, UI toasts/drawers) lives in Zustand and survives refresh via `persist`.
+- **Resilient images.** `ProductImage` keeps a fixed aspect ratio, retries a failed image once with a cache-busting param, then shows a neutral text fallback — no layout shift, no broken image icons.
+- **Performance.** Only the home route ships in the initial bundle; every other page is split into its own chunk and wrapped in a `Suspense` skeleton inside the layout, so the header and footer stay put while a route loads.
+
+## Testing
+
+```bash
+npm test
+```
+
+The suite covers cart totals (subtotal, 8% tax, free-shipping threshold, line totals) and cart store behaviour (add, increment, remove, clear, persistence).
+
+## Deployment
+
+The repository is ready to deploy as a static SPA. Configs are included for both providers; choose one.
+
+### Vercel (recommended)
+
+1. Push the repo to GitHub and import it at <https://vercel.com/new>.
+2. Vercel detects Vite automatically — build `npm run build`, output `dist`.
+3. Add environment variable `VITE_USE_MOCK=true` (Project → Settings → Environment Variables).
+4. Deploy. `vercel.json` already rewrites every route to `/index.html`, so deep links such as `/products/grove-floor-lamp` work on refresh.
+
+Or from the CLI: `npx vercel --prod`.
+
+### Netlify
+
+1. Import the repo at <https://app.netlify.com/start> — `netlify.toml` sets the build command, publish directory, Node version and SPA redirect.
+2. Add environment variable `VITE_USE_MOCK=true`.
+3. Deploy. Drag-and-drop deploys of `dist/` also work because `public/_redirects` is copied into the build.
+
+Or from the CLI: `npm run build && npx netlify deploy --prod --dir=dist`.
+
+### CI
+
+`.github/workflows/ci.yml` runs lint, tests and a production build on every push to `main` and on pull requests.
+
+## Roadmap
+
+- [ ] **Real backend** — implement the scaffolded HTTP services against Supabase (Auth + Postgres + RLS) or a Node/Express + Prisma API, then set `VITE_USE_MOCK=false`.
+- [ ] **Payments** — Stripe test-mode checkout with server-side payment intents.
+- [ ] **End-to-end tests** — Playwright coverage for the browse → cart → login → checkout flow.
+- [ ] **Content** — consistent high-resolution product photography (WebP/AVIF), Open Graph image and sitemap.
+- [ ] **Wishlist & reviews** — persisted per user once the backend is live.

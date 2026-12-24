@@ -1,0 +1,9 @@
+<svg width="800" height="800" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" role="img" aria-label="Koto Oak Side Table product illustration">
+  <title>Koto Oak Side Table</title>
+  <rect width="800" height="800" fill="#c2a27b"/>
+  
+  <g transform="translate(-140 -190) scale(1.35)">
+    <rect x="245" y="300" width="330" height="42" rx="18" fill="#c2a27b"/><path d="M295 340v260M525 340v260" stroke="#3c3025" stroke-width="14" stroke-linecap="round"/><path d="M275 480h270" stroke="#3c3025" stroke-width="7" opacity=".4"/>
+  </g>
+  <rect x="30" y="30" width="740" height="740" fill="none" stroke="#3c3025" stroke-opacity=".08"/>
+</svg>

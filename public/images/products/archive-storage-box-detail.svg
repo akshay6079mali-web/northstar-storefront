@@ -1,0 +1,9 @@
+<svg width="800" height="800" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" role="img" aria-label="Archive Storage Box product illustration">
+  <title>Archive Storage Box</title>
+  <rect width="800" height="800" fill="#879388"/>
+  
+  <g transform="translate(-140 -190) scale(1.35)">
+    <path d="M260 330h280v260H260z" fill="#879388"/><path d="M260 330h280" stroke="#333b34" stroke-width="14"/><rect x="345" y="360" width="110" height="45" fill="#b9c0b7"/><path d="M380 380h40" stroke="#333b34" stroke-width="6" opacity=".5"/><path d="M300 590h200" stroke="#333b34" stroke-width="8" opacity=".25" stroke-linecap="round"/>
+  </g>
+  <rect x="30" y="30" width="740" height="740" fill="none" stroke="#333b34" stroke-opacity=".08"/>
+</svg>
