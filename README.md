@@ -2,7 +2,7 @@
 
 A production-style e-commerce storefront built with **React, TypeScript and Vite**. It covers the full shopping journey — discover, search, add to bag, sign in, check out and track orders — on top of a typed service layer that can switch from mock data to a real REST backend with a single environment variable.
 
-**Live demo:** _add your Vercel / Netlify URL here_
+**Live demo:** https://northstar-storefront.netlify.app
 
 **Demo account:** `demo@northstar.co` · `demo1234` (or create a new account — everything persists in `localStorage`)
 
@@ -104,8 +104,18 @@ The suite covers cart totals (subtotal, 8% tax, free-shipping threshold, line to
 ## Deployment
 
 The repository is ready to deploy as a static SPA. Configs are included for both providers; choose one.
+The live demo is hosted on Netlify.
 
-### Vercel (recommended)
+### Netlify
+
+1. Import the repo at <https://app.netlify.com/start> — `netlify.toml` sets the build command, publish directory, Node version and SPA redirect.
+2. Add environment variable `VITE_USE_MOCK=true` (optional — mock mode is the default).
+3. Deploy. Drag-and-drop deploys of `dist/` also work because `public/_redirects` is copied into the build.
+
+Or from the CLI: `npm run build && npx netlify-cli deploy --prod --dir=dist`.
+To auto-deploy on every push, link the GitHub repo in Netlify under Site configuration → Build & deploy → Link repository.
+
+### Vercel
 
 1. Push the repo to GitHub and import it at <https://vercel.com/new>.
 2. Vercel detects Vite automatically — build `npm run build`, output `dist`.
@@ -113,14 +123,6 @@ The repository is ready to deploy as a static SPA. Configs are included for both
 4. Deploy. `vercel.json` already rewrites every route to `/index.html`, so deep links such as `/products/grove-floor-lamp` work on refresh.
 
 Or from the CLI: `npx vercel --prod`.
-
-### Netlify
-
-1. Import the repo at <https://app.netlify.com/start> — `netlify.toml` sets the build command, publish directory, Node version and SPA redirect.
-2. Add environment variable `VITE_USE_MOCK=true`.
-3. Deploy. Drag-and-drop deploys of `dist/` also work because `public/_redirects` is copied into the build.
-
-Or from the CLI: `npm run build && npx netlify deploy --prod --dir=dist`.
 
 ### CI
 
