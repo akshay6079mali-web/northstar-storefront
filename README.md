@@ -1,5 +1,8 @@
 # Northstar — Considered Goods Storefront
 
+[![CI](https://github.com/akshay6079mali-web/northstar-storefront/actions/workflows/ci.yml/badge.svg)](https://github.com/akshay6079mali-web/northstar-storefront/actions/workflows/ci.yml)
+[![Deploy](https://github.com/akshay6079mali-web/northstar-storefront/actions/workflows/deploy.yml/badge.svg)](https://github.com/akshay6079mali-web/northstar-storefront/actions/workflows/deploy.yml)
+
 A production-style e-commerce storefront built with **React, TypeScript and Vite**. It covers the full shopping journey — discover, search, add to bag, sign in, check out and track orders — on top of a typed service layer that can switch from mock data to a real REST backend with a single environment variable.
 
 **Live demo:** https://northstar-storefront.netlify.app
@@ -105,7 +108,20 @@ The suite covers cart totals (subtotal, 8% tax, free-shipping threshold, line to
 
 ## Deployment
 
-The repository is ready to deploy as a static SPA. The live demo is hosted on Netlify, and every push to `main` also publishes an automatic mirror to GitHub Pages.
+The repository is ready to deploy as a static SPA. Every push to `main` auto-deploys the live demo to Netlify and publishes a mirror to GitHub Pages.
+
+### Netlify (live demo)
+
+- URL: <https://northstar-storefront.netlify.app>
+- Every push to `main` builds the app and publishes `dist/` to Netlify production via `.github/workflows/deploy.yml`. It authenticates with two repository secrets:
+
+  | Secret | Where to get it |
+  | --- | --- |
+  | `NETLIFY_AUTH_TOKEN` | Netlify personal access token (created by `npx netlify-cli login`) |
+  | `NETLIFY_SITE_ID` | Netlify → Project configuration → General → Site details |
+
+- `netlify.toml` sets the build command, publish directory, Node version and SPA redirect, so deep links such as `/products/grove-floor-lamp` work on refresh.
+- Manual redeploy: `npm run build && npx netlify-cli deploy --prod --dir=dist --site <site-id>`.
 
 ### GitHub Pages (automatic mirror)
 
@@ -115,14 +131,7 @@ Every push to `main` runs `.github/workflows/deploy-pages.yml`, which builds the
 - GitHub Pages has no server-side rewrites, so `index.html` is copied to `404.html` — deep links like `/products/grove-floor-lamp` still open correctly.
 - Sub-path support lives in code: `vite.config.ts` reads `BASE_PATH`, `ProductImage` resolves asset paths through `assetUrl()` in `src/lib/images.ts`, and `BrowserRouter` takes its `basename` from `import.meta.env.BASE_URL`. With `BASE_PATH` unset the build targets `/` (Netlify/Vercel/local).
 
-### Netlify
-
-1. Import the repo at <https://app.netlify.com/start> — `netlify.toml` sets the build command, publish directory, Node version and SPA redirect.
-2. Add environment variable `VITE_USE_MOCK=true` (optional — mock mode is the default).
-3. Deploy. Drag-and-drop deploys of `dist/` also work because `public/_redirects` is copied into the build.
-
-Or from the CLI: `npm run build && npx netlify-cli deploy --prod --dir=dist`.
-To auto-deploy on every push, link the GitHub repo in Netlify under Site configuration → Build & deploy → Link repository.
+`netlify.toml` sets the build command, publish directory, Node version and SPA redirect. Drag-and-drop deploys of `dist/` also work because `public/_redirects` is copied into the build.
 
 ### Vercel
 
@@ -135,7 +144,7 @@ Or from the CLI: `npx vercel --prod`.
 
 ### CI
 
-`.github/workflows/ci.yml` runs lint, tests and a production build on every push to `main` and on pull requests, alongside the GitHub Pages deployment workflow.
+`.github/workflows/ci.yml` runs lint, tests and a production build on every push to `main` and on pull requests, alongside the Netlify (`deploy.yml`) and GitHub Pages (`deploy-pages.yml`) deployment workflows.
 
 ## Roadmap
 
