@@ -3,6 +3,7 @@ import { ArrowRight } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 import { Field, Input, Select } from '@/components/ui/Field';
 import type { CheckoutFormValues } from '@/features/checkout/schemas';
+import { INDIAN_STATES } from '@/lib/states';
 
 interface AddressStepProps {
   form: UseFormReturn<CheckoutFormValues>;
@@ -13,8 +14,10 @@ interface AddressStepProps {
 export function AddressStep({ form, onContinue, isBusy }: AddressStepProps) {
   const {
     register,
+    watch,
     formState: { errors },
   } = form;
+  const isIndia = watch('country') === 'India';
 
   return (
     <form
@@ -109,21 +112,39 @@ export function AddressStep({ form, onContinue, isBusy }: AddressStepProps) {
         </Field>
 
         <Field id="state" label="State / region" error={errors.state?.message}>
-          <Input
-            id="state"
-            autoComplete="address-level1"
-            placeholder="State or region"
-            invalid={Boolean(errors.state)}
-            aria-describedby={errors.state ? 'state-error' : undefined}
-            {...register('state')}
-          />
+          {isIndia ? (
+            <Select
+              id="state"
+              autoComplete="address-level1"
+              invalid={Boolean(errors.state)}
+              aria-describedby={errors.state ? 'state-error' : undefined}
+              {...register('state')}
+            >
+              <option value="">Select state or union territory</option>
+              {INDIAN_STATES.map((state) => (
+                <option key={state.code} value={state.code}>
+                  {state.name}
+                </option>
+              ))}
+            </Select>
+          ) : (
+            <Input
+              id="state"
+              autoComplete="address-level1"
+              placeholder="State or region"
+              invalid={Boolean(errors.state)}
+              aria-describedby={errors.state ? 'state-error' : undefined}
+              {...register('state')}
+            />
+          )}
         </Field>
 
-        <Field id="postalCode" label="Postal code" error={errors.postalCode?.message}>
+        <Field id="postalCode" label={isIndia ? 'PIN code' : 'Postal code'} error={errors.postalCode?.message}>
           <Input
             id="postalCode"
             autoComplete="postal-code"
-            placeholder="Postal code"
+            inputMode={isIndia ? 'numeric' : undefined}
+            placeholder={isIndia ? '6-digit PIN code' : 'Postal code'}
             invalid={Boolean(errors.postalCode)}
             aria-describedby={errors.postalCode ? 'postalCode-error' : undefined}
             {...register('postalCode')}

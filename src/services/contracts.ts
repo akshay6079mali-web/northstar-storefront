@@ -112,6 +112,8 @@ export interface OrderLine {
   quantity: number;
 }
 
+export type OrderCurrency = 'USD' | 'INR';
+
 export interface Order {
   id: string;
   userId: string;
@@ -120,6 +122,10 @@ export interface Order {
   tax: number;
   shipping: number;
   total: number;
+  /** Currency the order was placed in. Amounts above are already in this currency. */
+  currency: OrderCurrency;
+  /** Country name the order was placed for. */
+  country: string;
   status: 'processing' | 'shipped' | 'delivered' | 'cancelled';
   address: Address;
   paymentMethod: PaymentMethod;
@@ -134,6 +140,8 @@ export interface PlaceOrderInput {
   tax: number;
   shipping: number;
   total: number;
+  currency: OrderCurrency;
+  country: string;
 }
 
 export interface CartTotals {

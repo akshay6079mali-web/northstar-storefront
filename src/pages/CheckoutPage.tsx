@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from 'react-hook-form';
 import { Link, useNavigate } from 'react-router-dom';
@@ -18,6 +18,11 @@ import { LinkButton } from '@/components/ui/Button';
 import { EmptyState } from '@/components/ui/States';
 import { usePageTitle } from '@/hooks/usePageTitle';
 import { getErrorMessage } from '@/lib/errors';
+import {
+  convertFromUsd,
+  convertTotalsForCountry,
+  getCurrencyForCountry,
+} from '@/lib/region';
 import type { Address, OrderLine, PaymentDetails, PlaceOrderInput } from '@/services/contracts';
 import { useAuthStore } from '@/store/authStore';
 import { useCartStore } from '@/store/cartStore';
@@ -28,7 +33,6 @@ export function CheckoutPage() {
   const user = useAuthStore((state) => state.user);
   const items = useCartStore((state) => state.items);
   const clearCart = useCartStore((state) => state.clearCart);
-  const totals = useCartTotals();
   const placeOrder = usePlaceOrder();
   const addToast = useUiStore((state) => state.addToast);
   const navigate = useNavigate();
@@ -55,6 +59,16 @@ export function CheckoutPage() {
     },
     mode: 'onTouched',
   });
+
+  const country = form.watch('country');
+  const totals = useCartTotals(country);
+  const currency = getCurrencyForCountry(country);
+  const orderTotals = convertTotalsForCountry(totals, country);
+
+  // Reset state when the country changes so a stale value is never submitted.
+  useEffect(() => {
+    form.setValue('state', '', { shouldValidate: false, shouldDirty: false });
+  }, [country, form]);
 
   async function handleContinue() {
     const valid = await form.trigger(addressFieldNames, { shouldFocus: true });
@@ -96,17 +110,20 @@ export function CheckoutPage() {
       name: item.name,
       slug: item.slug,
       image: item.image,
-      price: item.price,
+      // Order lines are stored in the order currency, not base USD.
+      price: convertFromUsd(item.price, currency),
       quantity: item.quantity,
     }));
     const payload: PlaceOrderInput = {
       items: orderLines,
       address: buildAddress(values),
       payment,
-      subtotal: totals.subtotal,
-      tax: totals.tax,
-      shipping: totals.shipping,
-      total: totals.total,
+      subtotal: orderTotals.subtotal,
+      tax: orderTotals.tax,
+      shipping: orderTotals.shipping,
+      total: orderTotals.total,
+      currency,
+      country: values.country,
     };
 
     try {
@@ -169,7 +186,8 @@ export function CheckoutPage() {
             <PaymentStep
               form={form}
               address={buildAddress(form.getValues())}
-              total={totals.total}
+              total={orderTotals.total}
+              currency={currency}
               onBack={() => setStep(1)}
               onSubmit={handlePlaceOrder}
               isBusy={form.formState.isSubmitting || placeOrder.isPending}
@@ -189,7 +207,7 @@ export function CheckoutPage() {
           </div>
         </div>
 
-        <CheckoutSummary items={items} totals={totals} />
+        <CheckoutSummary items={items} totals={totals} country={country} />
       </div>
     </div>
   );

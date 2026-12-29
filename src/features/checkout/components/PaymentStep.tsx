@@ -4,12 +4,15 @@ import { Button } from '@/components/ui/Button';
 import { Field, Input } from '@/components/ui/Field';
 import type { CheckoutFormValues } from '@/features/checkout/schemas';
 import type { Address } from '@/services/contracts';
-import { cn, formatPrice } from '@/lib/utils';
+import { formatCurrency } from '@/lib/region';
+import { cn } from '@/lib/utils';
 
 interface PaymentStepProps {
   form: UseFormReturn<CheckoutFormValues>;
   address: Address;
+  /** Order total already expressed in the selected currency. */
   total: number;
+  currency: string;
   onBack: () => void;
   onSubmit: (values: CheckoutFormValues) => void;
   isBusy: boolean;
@@ -20,6 +23,7 @@ export function PaymentStep({
   form,
   address,
   total,
+  currency,
   onBack,
   onSubmit,
   isBusy,
@@ -205,7 +209,7 @@ export function PaymentStep({
         </button>
         <Button type="submit" size="lg" disabled={isBusy} className="sm:min-w-48">
           {isBusy ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" /> : null}
-          {isBusy ? 'Placing order…' : `Place order · ${formatPrice(total)}`}
+          {isBusy ? 'Placing order…' : `Place order · ${formatCurrency(total, currency)}`}
         </Button>
       </div>
     </form>

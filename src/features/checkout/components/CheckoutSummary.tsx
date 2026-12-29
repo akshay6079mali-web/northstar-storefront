@@ -1,14 +1,15 @@
 import { OrderSummary } from '@/components/cart/OrderSummary';
 import { ProductImage } from '@/components/ui/ProductImage';
-import { formatPrice } from '@/lib/utils';
+import { formatPrice } from '@/lib/region';
 import type { CartItem, CartTotals } from '@/services/contracts';
 
 interface CheckoutSummaryProps {
   items: CartItem[];
   totals: CartTotals;
+  country: string;
 }
 
-export function CheckoutSummary({ items, totals }: CheckoutSummaryProps) {
+export function CheckoutSummary({ items, totals, country }: CheckoutSummaryProps) {
   return (
     <aside className="space-y-4 lg:sticky lg:top-28" aria-label="Order review">
       <div className="rounded-lg border border-line bg-surface p-6">
@@ -36,18 +37,18 @@ export function CheckoutSummary({ items, totals }: CheckoutSummaryProps) {
                     {item.name}
                   </p>
                   <p className="mt-0.5 text-[10px] text-muted">
-                    {formatPrice(item.price)} each
+                    {formatPrice(item.price, country)} each
                   </p>
                 </div>
                 <p className="shrink-0 text-xs font-medium tabular-nums">
-                  {formatPrice(item.price * item.quantity)}
+                  {formatPrice(item.price * item.quantity, country)}
                 </p>
               </div>
             </li>
           ))}
         </ul>
       </div>
-      <OrderSummary totals={totals} />
+      <OrderSummary totals={totals} country={country} />
       <div className="rounded-lg border border-dashed border-line bg-sand/60 p-4 text-[11px] leading-5 text-muted">
         This demo storefront simulates the complete order flow. No payment will be taken.
       </div>

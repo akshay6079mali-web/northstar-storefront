@@ -12,13 +12,18 @@ import { ProductImage } from '@/components/ui/ProductImage';
 import { ErrorState } from '@/components/ui/States';
 import { useOrder } from '@/features/orders/hooks/useOrders';
 import { usePageTitle } from '@/hooks/usePageTitle';
-import { formatDate, formatPrice } from '@/lib/utils';
+import { getTaxRule } from '@/lib/cart-calculations';
+import { formatCurrency, getCurrencyForCountry } from '@/lib/region';
+import { formatDate } from '@/lib/utils';
 
 export function OrderSuccessPage() {
   usePageTitle('Order confirmed');
   const { orderId } = useParams<{ orderId: string }>();
   const orderQuery = useOrder(orderId);
   const order = orderQuery.data;
+  const orderCurrency = order?.currency ?? getCurrencyForCountry(order?.country ?? '');
+  const orderCountry = order?.country || order?.address.country || '';
+  const money = (value: number) => formatCurrency(value, orderCurrency);
 
   if (orderQuery.isLoading) {
     return (
@@ -111,7 +116,7 @@ export function OrderSuccessPage() {
                     <p className="mt-1 text-xs text-muted">Quantity {item.quantity}</p>
                   </div>
                   <p className="text-sm font-medium tabular-nums">
-                    {formatPrice(item.price * item.quantity)}
+                    {money(item.price * item.quantity)}
                   </p>
                 </div>
               </li>
@@ -121,21 +126,21 @@ export function OrderSuccessPage() {
           <dl className="space-y-2 border-t border-line px-5 py-4 text-sm sm:px-6">
             <div className="flex justify-between gap-4">
               <dt className="text-muted">Subtotal</dt>
-              <dd className="tabular-nums">{formatPrice(order.subtotal)}</dd>
+              <dd className="tabular-nums">{money(order.subtotal)}</dd>
             </div>
             <div className="flex justify-between gap-4">
               <dt className="text-muted">Shipping</dt>
               <dd className="tabular-nums">
-                {order.shipping === 0 ? 'Free' : formatPrice(order.shipping)}
+                {order.shipping === 0 ? 'Free' : money(order.shipping)}
               </dd>
             </div>
             <div className="flex justify-between gap-4">
-              <dt className="text-muted">Tax</dt>
-              <dd className="tabular-nums">{formatPrice(order.tax)}</dd>
+              <dt className="text-muted">{getTaxRule(orderCountry).label}</dt>
+              <dd className="tabular-nums">{money(order.tax)}</dd>
             </div>
             <div className="flex justify-between gap-4 border-t border-line pt-3 text-base font-medium">
               <dt>Total</dt>
-              <dd className="tabular-nums">{formatPrice(order.total)}</dd>
+              <dd className="tabular-nums">{money(order.total)}</dd>
             </div>
           </dl>
         </div>
@@ -159,7 +164,7 @@ export function OrderSuccessPage() {
               <br />
               {order.address.city}, {order.address.state} {order.address.postalCode}
               <br />
-              {order.address.country}
+              {orderCountry}
             </address>
           </div>
           <div className="rounded-lg border border-line bg-surface p-5">

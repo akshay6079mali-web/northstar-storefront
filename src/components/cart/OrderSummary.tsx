@@ -1,9 +1,17 @@
 import type { ReactNode } from 'react';
-import { cn, formatPrice } from '@/lib/utils';
+import { getTaxRule } from '@/lib/cart-calculations';
+import {
+  convertTotalsForCountry,
+  formatCurrency,
+  getCurrencyForCountry,
+} from '@/lib/region';
+import { cn } from '@/lib/utils';
 import type { CartTotals } from '@/services/contracts';
 
 interface OrderSummaryProps {
   totals: CartTotals;
+  /** Country selected at checkout. Cart page omits it and stays in USD. */
+  country?: string;
   children?: ReactNode;
   className?: string;
   showTitle?: boolean;
@@ -11,10 +19,16 @@ interface OrderSummaryProps {
 
 export function OrderSummary({
   totals,
+  country = 'United States',
   children,
   className,
   showTitle = true,
 }: OrderSummaryProps) {
+  const currency = getCurrencyForCountry(country);
+  const displayTotals = convertTotalsForCountry(totals, country);
+  const taxLabel = getTaxRule(country).label;
+  const money = (value: number) => formatCurrency(value, currency);
+
   return (
     <aside
       className={cn('rounded-lg border border-line bg-surface p-6', className)}
@@ -24,21 +38,21 @@ export function OrderSummary({
       <dl className="space-y-3 text-sm">
         <div className="flex items-center justify-between gap-4">
           <dt className="text-muted">Subtotal</dt>
-          <dd className="font-medium tabular-nums">{formatPrice(totals.subtotal)}</dd>
+          <dd className="font-medium tabular-nums">{money(displayTotals.subtotal)}</dd>
         </div>
         <div className="flex items-center justify-between gap-4">
           <dt className="text-muted">Shipping</dt>
           <dd className="font-medium tabular-nums">
-            {totals.shipping === 0 ? 'Free' : formatPrice(totals.shipping)}
+            {displayTotals.shipping === 0 ? 'Free' : money(displayTotals.shipping)}
           </dd>
         </div>
         <div className="flex items-center justify-between gap-4">
-          <dt className="text-muted">Estimated tax</dt>
-          <dd className="font-medium tabular-nums">{formatPrice(totals.tax)}</dd>
+          <dt className="text-muted">{taxLabel}</dt>
+          <dd className="font-medium tabular-nums">{money(displayTotals.tax)}</dd>
         </div>
         <div className="mt-4 flex items-center justify-between gap-4 border-t border-line pt-4 text-base">
           <dt className="font-medium">Total</dt>
-          <dd className="text-lg font-semibold tabular-nums">{formatPrice(totals.total)}</dd>
+          <dd className="text-lg font-semibold tabular-nums">{money(displayTotals.total)}</dd>
         </div>
       </dl>
       {children ? <div className="mt-6">{children}</div> : null}

@@ -1,15 +1,13 @@
 import { clsx, type ClassValue } from 'clsx';
+import { formatCurrency } from '@/lib/region';
 
 export function cn(...inputs: ClassValue[]): string {
   return clsx(inputs);
 }
 
+/** Base-currency (USD) formatter for product listings, detail and cart pages. */
 export function formatPrice(value: number): string {
-  return new Intl.NumberFormat('en-US', {
-    style: 'currency',
-    currency: 'USD',
-    minimumFractionDigits: 2,
-  }).format(value);
+  return formatCurrency(value, 'USD');
 }
 
 export function formatDate(value: string): string {

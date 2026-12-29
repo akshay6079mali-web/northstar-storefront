@@ -2,7 +2,9 @@ import { Link } from 'react-router-dom';
 import { Package } from 'lucide-react';
 import { Badge } from '@/components/ui/Badge';
 import { ProductImage } from '@/components/ui/ProductImage';
-import { formatDate, formatPrice } from '@/lib/utils';
+import { getTaxRule } from '@/lib/cart-calculations';
+import { formatCurrency, getCurrencyForCountry } from '@/lib/region';
+import { formatDate } from '@/lib/utils';
 import type { Order } from '@/services/contracts';
 
 const statusTone = {
@@ -13,6 +15,10 @@ const statusTone = {
 } as const;
 
 export function OrderCard({ order }: { order: Order }) {
+  const currency = order.currency ?? getCurrencyForCountry(order.country ?? '');
+  const country = order.country || order.address.country;
+  const money = (value: number) => formatCurrency(value, currency);
+
   return (
     <article className="overflow-hidden rounded-lg border border-line bg-surface">
       <div className="flex flex-wrap items-start justify-between gap-4 border-b border-line bg-stone-50/60 px-5 py-4 sm:px-6">
@@ -21,10 +27,12 @@ export function OrderCard({ order }: { order: Order }) {
             <p className="text-sm font-medium">Order {order.id}</p>
             <Badge tone={statusTone[order.status]}>{order.status}</Badge>
           </div>
-          <p className="mt-1 text-xs text-muted">Placed {formatDate(order.createdAt)}</p>
+          <p className="mt-1 text-xs text-muted">
+            Placed {formatDate(order.createdAt)} &middot; {country}
+          </p>
         </div>
         <div className="text-right">
-          <p className="text-sm font-semibold tabular-nums">{formatPrice(order.total)}</p>
+          <p className="text-sm font-semibold tabular-nums">{money(order.total)}</p>
           <p className="mt-1 text-xs text-muted">
             {order.items.reduce((sum, item) => sum + item.quantity, 0)} items
           </p>
@@ -61,11 +69,11 @@ export function OrderCard({ order }: { order: Order }) {
                     {item.name}
                   </Link>
                   <p className="mt-1 text-xs text-muted">
-                    Qty {item.quantity} · {formatPrice(item.price)}
+                    Qty {item.quantity} · {money(item.price)}
                   </p>
                 </div>
                 <p className="shrink-0 text-sm font-medium tabular-nums">
-                  {formatPrice(item.price * item.quantity)}
+                  {money(item.price * item.quantity)}
                 </p>
               </div>
             </li>
@@ -97,27 +105,27 @@ export function OrderCard({ order }: { order: Order }) {
               <br />
               {order.address.city}, {order.address.state} {order.address.postalCode}
               <br />
-              {order.address.country}
+              {country}
             </address>
           </div>
           <dl className="space-y-2 text-xs">
             <div className="flex justify-between gap-4">
               <dt className="text-muted">Subtotal</dt>
-              <dd className="tabular-nums">{formatPrice(order.subtotal)}</dd>
+              <dd className="tabular-nums">{money(order.subtotal)}</dd>
             </div>
             <div className="flex justify-between gap-4">
               <dt className="text-muted">Shipping</dt>
               <dd className="tabular-nums">
-                {order.shipping === 0 ? 'Free' : formatPrice(order.shipping)}
+                {order.shipping === 0 ? 'Free' : money(order.shipping)}
               </dd>
             </div>
             <div className="flex justify-between gap-4">
-              <dt className="text-muted">Tax</dt>
-              <dd className="tabular-nums">{formatPrice(order.tax)}</dd>
+              <dt className="text-muted">{getTaxRule(country).label}</dt>
+              <dd className="tabular-nums">{money(order.tax)}</dd>
             </div>
             <div className="flex justify-between gap-4 border-t border-line pt-2 text-sm font-medium">
               <dt>Total</dt>
-              <dd className="tabular-nums">{formatPrice(order.total)}</dd>
+              <dd className="tabular-nums">{money(order.total)}</dd>
             </div>
           </dl>
         </div>
