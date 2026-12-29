@@ -1,7 +1,7 @@
 # Northstar — Considered Goods Storefront
 
 [![CI](https://github.com/akshay6079mali-web/northstar-storefront/actions/workflows/ci.yml/badge.svg)](https://github.com/akshay6079mali-web/northstar-storefront/actions/workflows/ci.yml)
-[![Deploy](https://github.com/akshay6079mali-web/northstar-storefront/actions/workflows/deploy.yml/badge.svg)](https://github.com/akshay6079mali-web/northstar-storefront/actions/workflows/deploy.yml)
+[![Netlify Status](https://api.netlify.com/api/v1/badges/3832af84-f9e1-409b-9ac2-58fe7d33ab6a/deploy-status)](https://app.netlify.com/projects/northstar-storefront/deploys)
 
 A production-style e-commerce storefront built with **React, TypeScript and Vite**. It covers the full shopping journey — discover, search, add to bag, sign in, check out and track orders — on top of a typed service layer that can switch from mock data to a real REST backend with a single environment variable.
 
@@ -113,15 +113,9 @@ The repository is ready to deploy as a static SPA. Every push to `main` auto-dep
 ### Netlify (live demo)
 
 - URL: <https://northstar-storefront.netlify.app>
-- Every push to `main` builds the app and publishes `dist/` to Netlify production via `.github/workflows/deploy.yml`. It authenticates with two repository secrets:
-
-  | Secret | Where to get it |
-  | --- | --- |
-  | `NETLIFY_AUTH_TOKEN` | Netlify personal access token (created by `npx netlify-cli login`) |
-  | `NETLIFY_SITE_ID` | Netlify → Project configuration → General → Site details |
-
+- The Netlify project is linked directly to this GitHub repository (`main` branch) using a Netlify deploy key plus a repository webhook. Every push to `main` triggers a production build on Netlify — no CI secrets or deploy workflow required.
 - `netlify.toml` sets the build command, publish directory, Node version and SPA redirect, so deep links such as `/products/grove-floor-lamp` work on refresh.
-- Manual redeploy: `npm run build && npx netlify-cli deploy --prod --dir=dist --site <site-id>`.
+- Manual redeploy: `npm run build && npx netlify-cli deploy --prod --dir=dist --site 3832af84-f9e1-409b-9ac2-58fe7d33ab6a`.
 
 ### GitHub Pages (automatic mirror)
 
@@ -144,7 +138,7 @@ Or from the CLI: `npx vercel --prod`.
 
 ### CI
 
-`.github/workflows/ci.yml` runs lint, tests and a production build on every push to `main` and on pull requests, alongside the Netlify (`deploy.yml`) and GitHub Pages (`deploy-pages.yml`) deployment workflows.
+`.github/workflows/ci.yml` runs lint, tests and a production build on every push to `main` and on pull requests, alongside the GitHub Pages deployment workflow (`deploy-pages.yml`).
 
 ## Roadmap
 
