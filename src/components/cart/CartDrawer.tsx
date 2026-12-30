@@ -1,12 +1,14 @@
-import { useEffect } from 'react';
+﻿import { useEffect } from 'react';
 import { ArrowRight, ShoppingBag, X } from 'lucide-react';
 import { CartLineItem } from '@/components/cart/CartLineItem';
 import { LinkButton } from '@/components/ui/Button';
 import { useLockBodyScroll } from '@/hooks/useUi';
 import { FREE_SHIPPING_THRESHOLD } from '@/lib/cart-calculations';
 import { useCartTotals } from '@/features/cart/hooks/useCart';
-import { cn, formatPrice } from '@/lib/utils';
+import { formatPrice } from '@/lib/region';
+import { cn } from '@/lib/utils';
 import { useCartStore } from '@/store/cartStore';
+import { useCurrencyStore } from '@/store/currencyStore';
 
 export function CartDrawer() {
   const isOpen = useCartStore((state) => state.isOpen);
@@ -15,6 +17,7 @@ export function CartDrawer() {
   const updateQuantity = useCartStore((state) => state.updateQuantity);
   const removeItem = useCartStore((state) => state.removeItem);
   const totals = useCartTotals();
+  const currency = useCurrencyStore((state) => state.currency);
 
   useLockBodyScroll(isOpen);
 
@@ -86,7 +89,7 @@ export function CartDrawer() {
                 <p className="text-xs text-muted">
                   Add{' '}
                   <span className="font-medium text-ink">
-                    {formatPrice(remainingForFreeShipping)}
+                    {formatPrice(remainingForFreeShipping, currency)}
                   </span>{' '}
                   more for complimentary shipping.
                 </p>
@@ -131,7 +134,7 @@ export function CartDrawer() {
             <div className="border-t border-line px-5 py-5 sm:px-6">
               <div className="mb-4 flex items-center justify-between text-sm">
                 <span className="text-muted">Subtotal</span>
-                <span className="font-medium tabular-nums">{formatPrice(totals.subtotal)}</span>
+                <span className="font-medium tabular-nums">{formatPrice(totals.subtotal, currency)}</span>
               </div>
               <p className="mb-4 text-xs leading-5 text-muted">
                 Shipping and taxes calculated at checkout.
@@ -158,3 +161,4 @@ export function CartDrawer() {
     </div>
   );
 }
+

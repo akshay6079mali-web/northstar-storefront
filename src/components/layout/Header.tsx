@@ -1,11 +1,14 @@
-import { useEffect, useState, type FormEvent } from 'react';
+﻿import { useEffect, useState, type FormEvent } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { Menu, Search, ShoppingBag, UserRound, X } from 'lucide-react';
+import { CurrencySelector } from '@/components/layout/CurrencySelector';
 import { Logo } from '@/components/layout/Logo';
 import { useLockBodyScroll } from '@/hooks/useUi';
+import { formatPrice } from '@/lib/region';
 import { cn } from '@/lib/utils';
 import { useAuthStore } from '@/store/authStore';
 import { useCartStore } from '@/store/cartStore';
+import { useCurrencyStore } from '@/store/currencyStore';
 import { useCartCount } from '@/features/cart/hooks/useCart';
 import { useUiStore } from '@/store/uiStore';
 
@@ -29,6 +32,7 @@ export function Header() {
   const openCart = useCartStore((state) => state.openCart);
   const itemCount = useCartCount();
   const user = useAuthStore((state) => state.user);
+  const currency = useCurrencyStore((state) => state.currency);
 
   useLockBodyScroll(mobileMenuOpen);
 
@@ -55,7 +59,7 @@ export function Header() {
   return (
     <>
       <div className="bg-ink px-4 py-2 text-center text-[11px] font-medium tracking-[0.08em] text-white/90">
-        Complimentary shipping on orders over $75
+        Complimentary shipping on orders over {formatPrice(75, currency)}
       </div>
       <header className="sticky top-0 z-50 border-b border-line bg-canvas/95 backdrop-blur-md">
         <div className="container-page flex h-16 items-center justify-between gap-4 lg:h-[72px]">
@@ -113,6 +117,7 @@ export function Header() {
           </form>
 
           <div className="flex items-center gap-0.5 sm:gap-1">
+            <CurrencySelector />
             <button
               type="button"
               onClick={() => setSearchOpen(!searchOpen)}
@@ -202,3 +207,4 @@ export function Header() {
     </>
   );
 }
+

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+﻿import { useEffect, useState } from 'react';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from 'react-hook-form';
 import { Link, useNavigate } from 'react-router-dom';
@@ -22,15 +22,18 @@ import {
   convertFromUsd,
   convertTotalsForCountry,
   getCurrencyForCountry,
+  getDefaultCountryForCurrency,
 } from '@/lib/region';
 import type { Address, OrderLine, PaymentDetails, PlaceOrderInput } from '@/services/contracts';
 import { useAuthStore } from '@/store/authStore';
 import { useCartStore } from '@/store/cartStore';
+import { useCurrencyStore } from '@/store/currencyStore';
 import { useUiStore } from '@/store/uiStore';
 
 export function CheckoutPage() {
   usePageTitle('Checkout');
   const user = useAuthStore((state) => state.user);
+  const selectedCurrency = useCurrencyStore((state) => state.currency);
   const items = useCartStore((state) => state.items);
   const clearCart = useCartStore((state) => state.clearCart);
   const placeOrder = usePlaceOrder();
@@ -50,7 +53,7 @@ export function CheckoutPage() {
       city: '',
       state: '',
       postalCode: '',
-      country: 'United States',
+      country: getDefaultCountryForCurrency(selectedCurrency),
       paymentMethod: 'card',
       cardName: '',
       cardNumber: '',
@@ -212,3 +215,4 @@ export function CheckoutPage() {
     </div>
   );
 }
+

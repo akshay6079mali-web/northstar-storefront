@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+﻿import { Link } from 'react-router-dom';
 import { ArrowRight, Leaf, PackageCheck, RotateCcw, ShieldCheck } from 'lucide-react';
 import { CategoryCard } from '@/components/product/CategoryCard';
 import { ProductCard } from '@/components/product/ProductCard';
@@ -12,13 +12,21 @@ import {
   useNewArrivals,
 } from '@/features/products/hooks/useProducts';
 import { usePageTitle } from '@/hooks/usePageTitle';
+import { formatPrice, type Currency } from '@/lib/region';
+import { useCurrencyStore } from '@/store/currencyStore';
 
-const values = [
-  { icon: PackageCheck, title: 'Free shipping over $75', text: 'Delivered with care' },
-  { icon: RotateCcw, title: '30-day returns', text: 'No questions asked' },
-  { icon: Leaf, title: 'Thoughtfully made', text: 'Better materials, less waste' },
-  { icon: ShieldCheck, title: 'Secure checkout', text: 'Your data stays yours' },
-];
+function getValues(currency: Currency) {
+  return [
+    {
+      icon: PackageCheck,
+      title: `Free shipping over ${formatPrice(75, currency)}`,
+      text: 'Delivered with care',
+    },
+    { icon: RotateCcw, title: '30-day returns', text: 'No questions asked' },
+    { icon: Leaf, title: 'Thoughtfully made', text: 'Better materials, less waste' },
+    { icon: ShieldCheck, title: 'Secure checkout', text: 'Your data stays yours' },
+  ];
+}
 
 function ProductRowSkeleton({ count }: { count: number }) {
   return (
@@ -32,6 +40,8 @@ function ProductRowSkeleton({ count }: { count: number }) {
 
 export function HomePage() {
   usePageTitle();
+  const currency = useCurrencyStore((state) => state.currency);
+  const values = getValues(currency);
   const categories = useCategories();
   const featured = useFeaturedProducts(4);
   const newArrivals = useNewArrivals(4);
@@ -44,7 +54,7 @@ export function HomePage() {
             <div className="mb-6 flex items-center gap-3">
               <span className="h-px w-8 bg-accent" aria-hidden="true" />
               <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-accent">
-                The considered edit · 2026
+                The considered edit Â· 2026
               </p>
             </div>
             <h1 className="text-[2.65rem] font-medium leading-[1.03] tracking-[-0.055em] text-ink sm:text-6xl lg:text-[4.2rem]">
@@ -329,3 +339,4 @@ export function HomePage() {
     </>
   );
 }
+

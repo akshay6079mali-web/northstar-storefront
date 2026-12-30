@@ -1,9 +1,11 @@
-import { Link } from 'react-router-dom';
+﻿import { Link } from 'react-router-dom';
 import { Trash2 } from 'lucide-react';
 import { ProductImage } from '@/components/ui/ProductImage';
 import { QuantityStepper } from '@/components/ui/QuantityStepper';
-import { cn, formatPrice } from '@/lib/utils';
+import { formatPrice } from '@/lib/region';
+import { cn } from '@/lib/utils';
 import type { CartItem } from '@/services/contracts';
+import { useCurrencyStore } from '@/store/currencyStore';
 
 interface CartLineItemProps {
   item: CartItem;
@@ -20,6 +22,8 @@ export function CartLineItem({
   compact = false,
   onNavigate,
 }: CartLineItemProps) {
+  const currency = useCurrencyStore((state) => state.currency);
+
   return (
     <div className={cn('flex gap-4', compact ? 'py-4' : 'py-6')}>
       <Link
@@ -47,7 +51,7 @@ export function CartLineItem({
             >
               {item.name}
             </Link>
-            <p className="mt-1 text-xs text-muted">{formatPrice(item.price)} each</p>
+            <p className="mt-1 text-xs text-muted">{formatPrice(item.price, currency)} each</p>
           </div>
           <button
             type="button"
@@ -67,7 +71,7 @@ export function CartLineItem({
             label={`${item.name} quantity`}
           />
           <p className="text-sm font-medium tabular-nums">
-            {formatPrice(item.price * item.quantity)}
+            {formatPrice(item.price * item.quantity, currency)}
           </p>
         </div>
       </div>

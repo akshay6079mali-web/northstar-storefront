@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+﻿import { Link } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, ShoppingBag, Truck } from 'lucide-react';
 import { CartLineItem } from '@/components/cart/CartLineItem';
 import { OrderSummary } from '@/components/cart/OrderSummary';
@@ -7,8 +7,9 @@ import { EmptyState } from '@/components/ui/States';
 import { useCartTotals } from '@/features/cart/hooks/useCart';
 import { usePageTitle } from '@/hooks/usePageTitle';
 import { FREE_SHIPPING_THRESHOLD } from '@/lib/cart-calculations';
-import { formatPrice } from '@/lib/utils';
+import { formatPrice } from '@/lib/region';
 import { useCartStore } from '@/store/cartStore';
+import { useCurrencyStore } from '@/store/currencyStore';
 
 export function CartPage() {
   usePageTitle('Your bag');
@@ -17,6 +18,7 @@ export function CartPage() {
   const removeItem = useCartStore((state) => state.removeItem);
   const clearCart = useCartStore((state) => state.clearCart);
   const totals = useCartTotals();
+  const currency = useCurrencyStore((state) => state.currency);
 
   const remaining = Math.max(0, FREE_SHIPPING_THRESHOLD - totals.subtotal);
   const progress = Math.min(100, (totals.subtotal / FREE_SHIPPING_THRESHOLD) * 100);
@@ -106,7 +108,7 @@ export function CartPage() {
                   <div className="flex items-center gap-2 text-xs text-muted">
                     <Truck className="h-4 w-4 text-accent" aria-hidden="true" />
                     <span>
-                      Add {formatPrice(remaining)} more for{' '}
+                      Add {formatPrice(remaining, currency)} more for{' '}
                       <span className="text-ink">complimentary shipping</span>.
                     </span>
                   </div>
@@ -146,7 +148,7 @@ export function CartPage() {
         </section>
 
         <div className="lg:sticky lg:top-28">
-          <OrderSummary totals={totals}>
+          <OrderSummary totals={totals} currency={currency}>
             <LinkButton to="/checkout" size="lg" className="w-full">
               Proceed to checkout
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -184,3 +186,4 @@ export function CartPage() {
     </div>
   );
 }
+

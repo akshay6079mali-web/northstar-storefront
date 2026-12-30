@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+﻿import { useEffect, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { Search, SlidersHorizontal, X } from 'lucide-react';
 import { ProductCard } from '@/components/product/ProductCard';
@@ -9,17 +9,19 @@ import { useCategories } from '@/features/products/hooks/useCategories';
 import { useProducts } from '@/features/products/hooks/useProducts';
 import { useDebouncedValue } from '@/hooks/useUi';
 import { usePageTitle } from '@/hooks/usePageTitle';
+import { formatPrice, type Currency } from '@/lib/region';
 import { cn } from '@/lib/utils';
 import type { SortOption } from '@/services/contracts';
+import { useCurrencyStore } from '@/store/currencyStore';
 
 const PAGE_SIZE = 9;
 
 const priceRanges = [
   { value: '', label: 'Any price' },
-  { value: 'under-50', label: 'Under $50', min: 0, max: 49.99 },
-  { value: '50-100', label: '$50 – $100', min: 50, max: 100 },
-  { value: '100-200', label: '$100 – $200', min: 100, max: 200 },
-  { value: 'over-200', label: '$200 and above', min: 200 },
+  { value: 'under-50', min: 0, max: 49.99 },
+  { value: '50-100', min: 50, max: 100 },
+  { value: '100-200', min: 100, max: 200 },
+  { value: 'over-200', min: 200 },
 ] as const;
 
 const sortOptions: { value: SortOption; label: string }[] = [
@@ -28,6 +30,15 @@ const sortOptions: { value: SortOption; label: string }[] = [
   { value: 'price-desc', label: 'Price: high to low' },
   { value: 'rating', label: 'Top rated' },
 ];
+
+function getPriceRangeLabel(value: string, currency: Currency): string {
+  if (!value) return 'Any price';
+  const dash = '\u2013';
+  if (value === 'under-50') return `Under ${formatPrice(50, currency)}`;
+  if (value === '50-100') return `${formatPrice(50, currency)} ${dash} ${formatPrice(100, currency)}`;
+  if (value === '100-200') return `${formatPrice(100, currency)} ${dash} ${formatPrice(200, currency)}`;
+  return `${formatPrice(200, currency)} and above`;
+}
 
 function isSortOption(value: string): value is SortOption {
   return sortOptions.some((option) => option.value === value);
@@ -47,6 +58,7 @@ export function ProductsPage() {
   const sort: SortOption = isSortOption(sortParam) ? sortParam : 'newest';
   const page = Math.max(1, Number(searchParams.get('page') ?? '1') || 1);
   const [searchInput, setSearchInput] = useState(searchQuery);
+  const currency = useCurrencyStore((state) => state.currency);
   const debouncedSearch = useDebouncedValue(searchInput, 350);
 
   const categories = useCategories();
@@ -181,7 +193,7 @@ export function ProductsPage() {
               >
                 {priceRanges.map((range) => (
                   <option key={range.value} value={range.value}>
-                    {range.label}
+                    {getPriceRangeLabel(range.value, currency)}
                   </option>
                 ))}
               </select>
@@ -270,7 +282,7 @@ export function ProductsPage() {
                     return (
                       <span key={pageNumber} className="flex items-center gap-1">
                         {previous && pageNumber - previous > 1 ? (
-                          <span className="px-1 text-xs text-muted">…</span>
+                          <span className="px-1 text-xs text-muted">â€¦</span>
                         ) : null}
                         <button
                           type="button"
@@ -306,3 +318,4 @@ export function ProductsPage() {
     </div>
   );
 }
+

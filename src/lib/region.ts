@@ -1,4 +1,4 @@
-import type { CartTotals } from '@/services/contracts';
+﻿import type { CartTotals } from '@/services/contracts';
 
 export type Currency = 'USD' | 'INR';
 
@@ -32,6 +32,11 @@ export function getCurrencyForCountry(country: string): Currency {
   return CURRENCY_BY_COUNTRY_CODE[getCountryCode(country)] ?? 'USD';
 }
 
+/** Default checkout country for a globally selected display currency. */
+export function getDefaultCountryForCurrency(currency: Currency): string {
+  return currency === 'INR' ? 'India' : 'United States';
+}
+
 function roundMoney(value: number): number {
   return Math.round(value * 100) / 100;
 }
@@ -52,21 +57,22 @@ export function formatCurrency(amount: number, currency: Currency | string): str
 }
 
 /**
- * Formats a price that is stored in base USD for the selected country.
- * Use this on checkout surfaces; product listings and the cart stay in USD.
+ * Formats a price that is stored in base USD for the selected country or
+ * display currency. Pass a country name (checkout) or 'USD' / 'INR' directly.
  */
-export function formatPrice(amountUsd: number, country: string): string {
-  const currency = getCurrencyForCountry(country);
+export function formatPrice(amountUsd: number, countryOrCurrency: string): string {
+  const currency: Currency =
+    countryOrCurrency === 'USD' || countryOrCurrency === 'INR'
+      ? countryOrCurrency
+      : getCurrencyForCountry(countryOrCurrency);
   return formatCurrency(convertFromUsd(amountUsd, currency), currency);
 }
 
-/**
- * Converts USD-based cart totals into the order currency for the country.
- * Each component is rounded in the order currency and the total is rebuilt
- * from those components so the stored order always adds up.
- */
-export function convertTotalsForCountry(totals: CartTotals, country: string): CartTotals {
-  const currency = getCurrencyForCountry(country);
+/** Converts USD-based cart totals into the selected display currency. */
+export function convertTotalsForCurrency(
+  totals: CartTotals,
+  currency: Currency,
+): CartTotals {
   if (currency === 'USD') return totals;
   const subtotal = convertFromUsd(totals.subtotal, currency);
   const tax = convertFromUsd(totals.tax, currency);
@@ -78,4 +84,14 @@ export function convertTotalsForCountry(totals: CartTotals, country: string): Ca
     total: roundMoney(subtotal + tax + shipping),
     itemCount: totals.itemCount,
   };
+}
+
+/**
+ * Converts USD-based cart totals into the order currency for the country.
+ * Each component is rounded in the order currency and the total is rebuilt
+ * from those components so the stored order always adds up.
+ */
+export function convertTotalsForCountry(totals: CartTotals, country: string): CartTotals {
+  const currency = getCurrencyForCountry(country);
+  return convertTotalsForCurrency(totals, currency);
 }
