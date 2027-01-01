@@ -14,10 +14,8 @@ interface AddressStepProps {
 export function AddressStep({ form, onContinue, isBusy }: AddressStepProps) {
   const {
     register,
-    watch,
     formState: { errors },
   } = form;
-  const isIndia = watch('country') === 'India';
 
   return (
     <form
@@ -58,15 +56,23 @@ export function AddressStep({ form, onContinue, isBusy }: AddressStepProps) {
         </Field>
 
         <Field id="phone" label="Phone" error={errors.phone?.message}>
-          <Input
-            id="phone"
-            type="tel"
-            autoComplete="tel"
-            placeholder="+1 (555) 000-0000"
-            invalid={Boolean(errors.phone)}
-            aria-describedby={errors.phone ? 'phone-error' : undefined}
-            {...register('phone')}
-          />
+          <div className="flex">
+            <span className="flex items-center rounded-l border border-r-0 border-line bg-stone-50 px-3 text-sm text-muted">
+              +91
+            </span>
+            <Input
+              id="phone"
+              type="tel"
+              autoComplete="tel-national"
+              inputMode="numeric"
+              maxLength={10}
+              placeholder="9876543210"
+              className="rounded-l-none"
+              invalid={Boolean(errors.phone)}
+              aria-describedby={errors.phone ? 'phone-error' : undefined}
+              {...register('phone')}
+            />
+          </div>
         </Field>
 
         <Field
@@ -111,62 +117,45 @@ export function AddressStep({ form, onContinue, isBusy }: AddressStepProps) {
           />
         </Field>
 
-        <Field id="state" label="State / region" error={errors.state?.message}>
-          {isIndia ? (
-            <Select
-              id="state"
-              autoComplete="address-level1"
-              invalid={Boolean(errors.state)}
-              aria-describedby={errors.state ? 'state-error' : undefined}
-              {...register('state')}
-            >
-              <option value="">Select state or union territory</option>
-              {INDIAN_STATES.map((state) => (
-                <option key={state.code} value={state.code}>
-                  {state.name}
-                </option>
-              ))}
-            </Select>
-          ) : (
-            <Input
-              id="state"
-              autoComplete="address-level1"
-              placeholder="State or region"
-              invalid={Boolean(errors.state)}
-              aria-describedby={errors.state ? 'state-error' : undefined}
-              {...register('state')}
-            />
-          )}
+        <Field id="state" label="State" error={errors.state?.message}>
+          <Select
+            id="state"
+            autoComplete="address-level1"
+            invalid={Boolean(errors.state)}
+            aria-describedby={errors.state ? 'state-error' : undefined}
+            {...register('state')}
+          >
+            <option value="">Select state or union territory</option>
+            {INDIAN_STATES.map((state) => (
+              <option key={state.code} value={state.code}>
+                {state.name}
+              </option>
+            ))}
+          </Select>
         </Field>
 
-        <Field id="postalCode" label={isIndia ? 'PIN code' : 'Postal code'} error={errors.postalCode?.message}>
+        <Field id="postalCode" label="PIN code" error={errors.postalCode?.message}>
           <Input
             id="postalCode"
             autoComplete="postal-code"
-            inputMode={isIndia ? 'numeric' : undefined}
-            placeholder={isIndia ? '6-digit PIN code' : 'Postal code'}
+            inputMode="numeric"
+            maxLength={6}
+            placeholder="6-digit PIN code"
             invalid={Boolean(errors.postalCode)}
             aria-describedby={errors.postalCode ? 'postalCode-error' : undefined}
             {...register('postalCode')}
           />
         </Field>
 
-        <Field id="country" label="Country" error={errors.country?.message}>
-          <Select
+        <Field id="country" label="Country">
+          <Input
             id="country"
             autoComplete="country-name"
-            invalid={Boolean(errors.country)}
-            aria-describedby={errors.country ? 'country-error' : undefined}
-            {...register('country')}
-          >
-            <option value="United States">United States</option>
-            <option value="Canada">Canada</option>
-            <option value="United Kingdom">United Kingdom</option>
-            <option value="Australia">Australia</option>
-            <option value="Germany">Germany</option>
-            <option value="India">India</option>
-            <option value="France">France</option>
-          </Select>
+            value="India"
+            readOnly
+            aria-readonly="true"
+            className="cursor-default bg-stone-50 text-muted"
+          />
         </Field>
       </div>
 

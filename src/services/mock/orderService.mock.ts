@@ -15,15 +15,15 @@ const ORDERS_KEY = 'northstar.mock.orders';
 const products = productsData as Product[];
 
 const demoAddress: Address = {
-  fullName: 'Alex Morgan',
+  fullName: 'Aarav Sharma',
   email: 'demo@northstar.co',
-  phone: '+1 (415) 555-0138',
-  addressLine1: '48 Linden Street',
-  addressLine2: 'Apt 3B',
-  city: 'San Francisco',
-  state: 'CA',
-  postalCode: '94102',
-  country: 'United States',
+  phone: '9876543210',
+  addressLine1: '12 Marine Drive',
+  addressLine2: 'Flat 3B',
+  city: 'Mumbai',
+  state: 'MH',
+  postalCode: '400001',
+  country: 'India',
 };
 
 function seedDemoOrders(): Order[] {
@@ -49,8 +49,8 @@ function seedDemoOrders(): Order[] {
     status: Order['status'],
   ): Order => {
     const subtotal = items.reduce((sum, line) => sum + line.price * line.quantity, 0);
-    const tax = Math.round(subtotal * 0.08 * 100) / 100;
-    const shipping = subtotal >= 75 ? 0 : 6.95;
+    const shipping = subtotal >= 999 ? 0 : 99;
+    const tax = Math.round((subtotal + shipping) * 0.18 * 100) / 100;
     return {
       id,
       userId: 'user_demo',
@@ -59,7 +59,7 @@ function seedDemoOrders(): Order[] {
       tax,
       shipping,
       total: Math.round((subtotal + tax + shipping) * 100) / 100,
-      currency: 'USD',
+      currency: 'INR',
       country: demoAddress.country,
       status,
       address: demoAddress,

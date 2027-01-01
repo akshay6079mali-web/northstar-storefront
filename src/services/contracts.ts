@@ -112,7 +112,7 @@ export interface OrderLine {
   quantity: number;
 }
 
-export type OrderCurrency = 'USD' | 'INR';
+export type OrderCurrency = 'INR';
 
 export interface Order {
   id: string;

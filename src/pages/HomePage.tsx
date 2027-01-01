@@ -12,21 +12,19 @@ import {
   useNewArrivals,
 } from '@/features/products/hooks/useProducts';
 import { usePageTitle } from '@/hooks/usePageTitle';
-import { formatPrice, type Currency } from '@/lib/region';
-import { useCurrencyStore } from '@/store/currencyStore';
+import { FREE_SHIPPING_THRESHOLD } from '@/lib/cart-calculations';
+import { formatPrice } from '@/lib/price';
 
-function getValues(currency: Currency) {
-  return [
-    {
-      icon: PackageCheck,
-      title: `Free shipping over ${formatPrice(75, currency)}`,
-      text: 'Delivered with care',
-    },
-    { icon: RotateCcw, title: '30-day returns', text: 'No questions asked' },
-    { icon: Leaf, title: 'Thoughtfully made', text: 'Better materials, less waste' },
-    { icon: ShieldCheck, title: 'Secure checkout', text: 'Your data stays yours' },
-  ];
-}
+const values = [
+  {
+    icon: PackageCheck,
+    title: `Free shipping over ${formatPrice(FREE_SHIPPING_THRESHOLD)}`,
+    text: 'Delivered with care',
+  },
+  { icon: RotateCcw, title: '30-day returns', text: 'No questions asked' },
+  { icon: Leaf, title: 'Thoughtfully made', text: 'Better materials, less waste' },
+  { icon: ShieldCheck, title: 'Secure checkout', text: 'Your data stays yours' },
+];
 
 function ProductRowSkeleton({ count }: { count: number }) {
   return (
@@ -40,8 +38,6 @@ function ProductRowSkeleton({ count }: { count: number }) {
 
 export function HomePage() {
   usePageTitle();
-  const currency = useCurrencyStore((state) => state.currency);
-  const values = getValues(currency);
   const categories = useCategories();
   const featured = useFeaturedProducts(4);
   const newArrivals = useNewArrivals(4);

@@ -3,7 +3,7 @@ import { Package } from 'lucide-react';
 import { Badge } from '@/components/ui/Badge';
 import { ProductImage } from '@/components/ui/ProductImage';
 import { getTaxRule } from '@/lib/cart-calculations';
-import { formatCurrency, getCurrencyForCountry } from '@/lib/region';
+import { formatPrice } from '@/lib/price';
 import { formatDate } from '@/lib/utils';
 import type { Order } from '@/services/contracts';
 
@@ -15,9 +15,8 @@ const statusTone = {
 } as const;
 
 export function OrderCard({ order }: { order: Order }) {
-  const currency = order.currency ?? getCurrencyForCountry(order.country ?? '');
   const country = order.country || order.address.country;
-  const money = (value: number) => formatCurrency(value, currency);
+  const money = (value: number) => formatPrice(value);
 
   return (
     <article className="overflow-hidden rounded-lg border border-line bg-surface">
@@ -120,7 +119,7 @@ export function OrderCard({ order }: { order: Order }) {
               </dd>
             </div>
             <div className="flex justify-between gap-4">
-              <dt className="text-muted">{getTaxRule(country).label}</dt>
+              <dt className="text-muted">{getTaxRule().label}</dt>
               <dd className="tabular-nums">{money(order.tax)}</dd>
             </div>
             <div className="flex justify-between gap-4 border-t border-line pt-2 text-sm font-medium">

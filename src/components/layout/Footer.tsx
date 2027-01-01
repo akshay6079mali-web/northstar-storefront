@@ -114,7 +114,7 @@ export function Footer() {
             </ul>
             <div className="mt-8 border-t border-line pt-5">
               <p className="text-xs leading-5 text-muted">
-                Monday–Friday, 9am–5pm PT
+                Monday–Friday, 9am–5pm IST
                 <br />
                 <a
                   href="mailto:hello@northstar.co"

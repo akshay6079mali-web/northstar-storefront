@@ -13,7 +13,7 @@ import { ErrorState } from '@/components/ui/States';
 import { useOrder } from '@/features/orders/hooks/useOrders';
 import { usePageTitle } from '@/hooks/usePageTitle';
 import { getTaxRule } from '@/lib/cart-calculations';
-import { formatCurrency, getCurrencyForCountry } from '@/lib/region';
+import { formatPrice } from '@/lib/price';
 import { formatDate } from '@/lib/utils';
 
 export function OrderSuccessPage() {
@@ -21,9 +21,8 @@ export function OrderSuccessPage() {
   const { orderId } = useParams<{ orderId: string }>();
   const orderQuery = useOrder(orderId);
   const order = orderQuery.data;
-  const orderCurrency = order?.currency ?? getCurrencyForCountry(order?.country ?? '');
   const orderCountry = order?.country || order?.address.country || '';
-  const money = (value: number) => formatCurrency(value, orderCurrency);
+  const money = (value: number) => formatPrice(value);
 
   if (orderQuery.isLoading) {
     return (
@@ -135,7 +134,7 @@ export function OrderSuccessPage() {
               </dd>
             </div>
             <div className="flex justify-between gap-4">
-              <dt className="text-muted">{getTaxRule(orderCountry).label}</dt>
+              <dt className="text-muted">{getTaxRule().label}</dt>
               <dd className="tabular-nums">{money(order.tax)}</dd>
             </div>
             <div className="flex justify-between gap-4 border-t border-line pt-3 text-base font-medium">

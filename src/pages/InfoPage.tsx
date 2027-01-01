@@ -3,6 +3,8 @@ import { ArrowRight, Leaf, PackageCheck, Recycle, Sparkles } from 'lucide-react'
 import { LinkButton } from '@/components/ui/Button';
 import { ProductImage } from '@/components/ui/ProductImage';
 import { usePageTitle } from '@/hooks/usePageTitle';
+import { FREE_SHIPPING_THRESHOLD, STANDARD_SHIPPING } from '@/lib/cart-calculations';
+import { formatPrice } from '@/lib/price';
 
 type InfoKind = 'about' | 'shipping-returns' | 'privacy';
 
@@ -43,7 +45,7 @@ const content: Record<
     sections: [
       {
         title: 'Delivery',
-        body: 'Orders leave within 1–2 business days. Standard delivery takes 3–6 business days. Shipping is $6.95 and complimentary on orders over $75. Larger furniture items may take 2–3 weeks and will be scheduled with you directly.',
+        body: `Orders leave within 1–2 business days. Standard delivery takes 3–6 business days. Shipping is ${formatPrice(STANDARD_SHIPPING)} and complimentary on orders over ${formatPrice(FREE_SHIPPING_THRESHOLD)}. Larger furniture items may take 2–3 weeks and will be scheduled with you directly.`,
       },
       {
         title: 'Returns',

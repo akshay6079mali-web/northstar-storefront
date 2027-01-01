@@ -9,19 +9,18 @@ import { useCategories } from '@/features/products/hooks/useCategories';
 import { useProducts } from '@/features/products/hooks/useProducts';
 import { useDebouncedValue } from '@/hooks/useUi';
 import { usePageTitle } from '@/hooks/usePageTitle';
-import { formatPrice, type Currency } from '@/lib/region';
+import { formatPrice } from '@/lib/price';
 import { cn } from '@/lib/utils';
 import type { SortOption } from '@/services/contracts';
-import { useCurrencyStore } from '@/store/currencyStore';
 
 const PAGE_SIZE = 9;
 
 const priceRanges = [
   { value: '', label: 'Any price' },
-  { value: 'under-50', min: 0, max: 49.99 },
-  { value: '50-100', min: 50, max: 100 },
-  { value: '100-200', min: 100, max: 200 },
-  { value: 'over-200', min: 200 },
+  { value: 'under-2000', min: 0, max: 1999 },
+  { value: '2000-5000', min: 2000, max: 5000 },
+  { value: '5000-10000', min: 5001, max: 10000 },
+  { value: 'over-10000', min: 10001 },
 ] as const;
 
 const sortOptions: { value: SortOption; label: string }[] = [
@@ -31,13 +30,13 @@ const sortOptions: { value: SortOption; label: string }[] = [
   { value: 'rating', label: 'Top rated' },
 ];
 
-function getPriceRangeLabel(value: string, currency: Currency): string {
+function getPriceRangeLabel(value: string): string {
   if (!value) return 'Any price';
   const dash = '\u2013';
-  if (value === 'under-50') return `Under ${formatPrice(50, currency)}`;
-  if (value === '50-100') return `${formatPrice(50, currency)} ${dash} ${formatPrice(100, currency)}`;
-  if (value === '100-200') return `${formatPrice(100, currency)} ${dash} ${formatPrice(200, currency)}`;
-  return `${formatPrice(200, currency)} and above`;
+  if (value === 'under-2000') return `Under ${formatPrice(2000)}`;
+  if (value === '2000-5000') return `${formatPrice(2000)} ${dash} ${formatPrice(5000)}`;
+  if (value === '5000-10000') return `${formatPrice(5000)} ${dash} ${formatPrice(10000)}`;
+  return `${formatPrice(10000)}+`;
 }
 
 function isSortOption(value: string): value is SortOption {
@@ -58,7 +57,6 @@ export function ProductsPage() {
   const sort: SortOption = isSortOption(sortParam) ? sortParam : 'newest';
   const page = Math.max(1, Number(searchParams.get('page') ?? '1') || 1);
   const [searchInput, setSearchInput] = useState(searchQuery);
-  const currency = useCurrencyStore((state) => state.currency);
   const debouncedSearch = useDebouncedValue(searchInput, 350);
 
   const categories = useCategories();
@@ -193,7 +191,7 @@ export function ProductsPage() {
               >
                 {priceRanges.map((range) => (
                   <option key={range.value} value={range.value}>
-                    {getPriceRangeLabel(range.value, currency)}
+                    {getPriceRangeLabel(range.value)}
                   </option>
                 ))}
               </select>

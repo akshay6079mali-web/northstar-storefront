@@ -18,7 +18,7 @@ A production-style e-commerce storefront built with **React, TypeScript and Vite
 - **Storefront** — editorial home page with hero, category tiles, featured products and new arrivals.
 - **Catalogue** — search, category filter, price bands, sorting (newest, price, rating) and pagination, all driven by URL query params so views are shareable and survive refresh.
 - **Product detail** — gallery, highlights, pricing with discount, rating, stock state, related products and quantity picker.
-- **Cart** — slide-over cart drawer plus full cart page, quantity controls, line totals, 8% tax and free shipping over $75.
+- **Cart** — slide-over cart drawer plus full cart page, quantity controls, line totals, 18% GST and free shipping over ₹999 (flat ₹99 below the threshold).
 - **Auth** — login / register with schema validation, persisted session, and protected routes (`RequireAuth`) that redirect back after sign-in.
 - **Checkout** — two-step flow (address → payment) validated with Zod, order placement with loading state, and an order confirmation page.
 - **Account & orders** — order history with seeded demo orders for the demo user, order detail view and profile page.
@@ -104,7 +104,7 @@ src/
 npm test
 ```
 
-The suite covers cart totals (subtotal, 8% tax, free-shipping threshold, line totals) and cart store behaviour (add, increment, remove, clear, persistence).
+The suite covers cart totals (subtotal, 18% GST, free-shipping threshold, ₹99 shipping, line totals), INR price formatting and cart store behaviour (add, increment, remove, clear, persistence).
 
 ## Deployment
 

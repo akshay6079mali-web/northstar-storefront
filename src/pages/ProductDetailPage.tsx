@@ -23,10 +23,10 @@ import { RatingStars } from '@/components/ui/RatingStars';
 import { useCategories } from '@/features/products/hooks/useCategories';
 import { useProduct, useRelatedProducts } from '@/features/products/hooks/useProducts';
 import { usePageTitle } from '@/hooks/usePageTitle';
-import { formatPrice } from '@/lib/region';
+import { FREE_SHIPPING_THRESHOLD } from '@/lib/cart-calculations';
+import { formatPrice } from '@/lib/price';
 import { getProductGallery } from '@/lib/images';
 import { useCartStore } from '@/store/cartStore';
-import { useCurrencyStore } from '@/store/currencyStore';
 import { useUiStore } from '@/store/uiStore';
 import { NotFoundPage } from '@/pages/NotFoundPage';
 
@@ -39,7 +39,6 @@ export function ProductDetailPage() {
   const addItem = useCartStore((state) => state.addItem);
   const openCart = useCartStore((state) => state.openCart);
   const addToast = useUiStore((state) => state.addToast);
-  const currency = useCurrencyStore((state) => state.currency);
   const [quantity, setQuantity] = useState(1);
   const product = productQuery.data;
   usePageTitle(product?.name ?? 'Product');
@@ -159,7 +158,7 @@ export function ProductDetailPage() {
             <Price product={product} size="lg" />
             {discount > 0 && product.compareAtPrice ? (
               <span className="rounded bg-accent-soft px-2 py-1 text-[10px] font-semibold uppercase tracking-[0.1em] text-accent">
-                You save {formatPrice(product.compareAtPrice - product.price, currency)}
+                You save {formatPrice(product.compareAtPrice - product.price)}
               </span>
             ) : null}
           </div>
@@ -216,7 +215,7 @@ export function ProductDetailPage() {
           <div className="mt-8 grid gap-3 border-y border-line py-5 text-xs text-muted sm:grid-cols-2">
             <div className="flex items-center gap-2.5">
               <Truck className="h-4 w-4 text-accent" aria-hidden="true" />
-              Free shipping on orders over {formatPrice(75, currency)}
+              Free shipping on orders over {formatPrice(FREE_SHIPPING_THRESHOLD)}
             </div>
             <div className="flex items-center gap-2.5">
               <RotateCcw className="h-4 w-4 text-accent" aria-hidden="true" />
@@ -271,7 +270,7 @@ export function ProductDetailPage() {
               </span>
             </summary>
             <p className="mt-3 text-sm leading-6 text-muted">
-              Orders leave our studio within 1â€“2 business days. Shipping is free over {formatPrice(75, currency)}.
+              Orders leave our studio within 1–2 business days. Shipping is free over {formatPrice(FREE_SHIPPING_THRESHOLD)}.
               Return unused pieces in their original packaging within 30 days.
             </p>
           </details>

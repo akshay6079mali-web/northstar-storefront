@@ -6,14 +6,7 @@ import {
   STANDARD_SHIPPING,
   TAX_RATE,
 } from '@/lib/cart-calculations';
-import {
-  convertFromUsd,
-  convertTotalsForCountry,
-  formatCurrency,
-  formatPrice,
-  getCurrencyForCountry,
-  USD_TO_INR,
-} from '@/lib/region';
+import { formatPrice } from '@/lib/price';
 import type { CartItem } from '@/services/contracts';
 
 function makeItem(overrides: Partial<CartItem> = {}): CartItem {
@@ -21,8 +14,8 @@ function makeItem(overrides: Partial<CartItem> = {}): CartItem {
     productId: 'p_test',
     slug: 'test-product',
     name: 'Test Product',
-    image: '/images/products/arc-table-lamp.svg',
-    price: 25,
+    image: '/images/products/arc-table-lamp.jpg',
+    price: 1499,
     quantity: 1,
     stock: 10,
     ...overrides,
@@ -40,24 +33,38 @@ describe('calculateTotals', () => {
     });
   });
 
-  it('calculates subtotal, tax, shipping and total', () => {
-    const items = [makeItem({ price: 20, quantity: 2 })];
+  it('calculates subtotal, 18% GST on subtotal + shipping, and total', () => {
+    const items = [makeItem({ price: 500, quantity: 2 })];
     const totals = calculateTotals(items);
 
-    expect(totals.subtotal).toBe(40);
-    expect(totals.tax).toBe(3.2);
-    expect(totals.shipping).toBe(STANDARD_SHIPPING);
-    expect(totals.total).toBe(50.15);
+    expect(totals.subtotal).toBe(1000);
+    expect(totals.shipping).toBe(0);
+    expect(totals.tax).toBe(180);
+    expect(totals.total).toBe(1180);
     expect(totals.itemCount).toBe(2);
-    expect(totals.tax).toBeCloseTo(40 * TAX_RATE, 2);
+    expect(totals.tax).toBeCloseTo(1000 * TAX_RATE, 2);
+    expect(getTaxRule().label).toBe('GST (18%)');
+  });
+
+  it('charges flat ₹99 shipping below the ₹999 threshold', () => {
+    const items = [makeItem({ price: 400, quantity: 1 })];
+    const totals = calculateTotals(items);
+
+    expect(totals.subtotal).toBe(400);
+    expect(totals.shipping).toBe(STANDARD_SHIPPING);
+    expect(STANDARD_SHIPPING).toBe(99);
+    expect(totals.tax).toBeCloseTo((400 + 99) * 0.18, 2);
+    expect(totals.total).toBeCloseTo(400 + 99 + totals.tax, 2);
   });
 
   it('removes shipping at the free shipping threshold', () => {
     const items = [makeItem({ price: FREE_SHIPPING_THRESHOLD, quantity: 1 })];
     const totals = calculateTotals(items);
 
+    expect(FREE_SHIPPING_THRESHOLD).toBe(999);
     expect(totals.shipping).toBe(0);
-    expect(totals.total).toBeCloseTo(FREE_SHIPPING_THRESHOLD * (1 + TAX_RATE), 2);
+    expect(totals.tax).toBeCloseTo(FREE_SHIPPING_THRESHOLD * 0.18, 2);
+    expect(totals.total).toBeCloseTo(FREE_SHIPPING_THRESHOLD * 1.18, 2);
   });
 
   it('rounds monetary values to two decimals', () => {
@@ -65,85 +72,26 @@ describe('calculateTotals', () => {
     const totals = calculateTotals(items);
 
     expect(totals.subtotal).toBe(59.97);
-    expect(totals.tax).toBe(4.8);
-    expect(totals.total).toBe(71.72);
+    expect(totals.shipping).toBe(STANDARD_SHIPPING);
+    expect(totals.tax).toBeCloseTo((59.97 + STANDARD_SHIPPING) * 0.18, 2);
+    expect(totals.total).toBeCloseTo(59.97 + STANDARD_SHIPPING + totals.tax, 2);
   });
 
   it('counts quantities across multiple lines', () => {
     const totals = calculateTotals([
       makeItem({ productId: 'a', quantity: 2 }),
-      makeItem({ productId: 'b', price: 50, quantity: 3 }),
+      makeItem({ productId: 'b', price: 5000, quantity: 3 }),
     ]);
 
     expect(totals.itemCount).toBe(5);
-    expect(totals.subtotal).toBe(200);
-  });
-
-  it('calculates 18% India GST on subtotal when shipping is free', () => {
-    const items = [makeItem({ price: 89, quantity: 1 })];
-    const totals = calculateTotals(items, 'India');
-
-    expect(totals.subtotal).toBe(89);
-    expect(totals.shipping).toBe(0);
-    expect(totals.tax).toBe(16.02);
-    expect(totals.total).toBe(105.02);
-    expect(getTaxRule('India').label).toBe('GST (18%)');
-  });
-
-  it('includes shipping in the India GST base when shipping is charged', () => {
-    const items = [makeItem({ price: 20, quantity: 2 })];
-    const totals = calculateTotals(items, 'India');
-
-    expect(totals.shipping).toBe(STANDARD_SHIPPING);
-    expect(totals.tax).toBeCloseTo((40 + STANDARD_SHIPPING) * 0.18, 2);
-    expect(totals.total).toBeCloseTo(40 + STANDARD_SHIPPING + totals.tax, 2);
-  });
-
-  it('keeps existing tax rules for other countries', () => {
-    const items = [makeItem({ price: 20, quantity: 2 })];
-    expect(calculateTotals(items, 'Canada')).toEqual(calculateTotals(items, 'United States'));
+    expect(totals.subtotal).toBe(17998);
   });
 });
 
-describe('region helpers', () => {
-  it('returns INR for India and USD for every other country', () => {
-    expect(getCurrencyForCountry('India')).toBe('INR');
-    expect(getCurrencyForCountry('United States')).toBe('USD');
-    expect(getCurrencyForCountry('Germany')).toBe('USD');
-    expect(getCurrencyForCountry('Canada')).toBe('USD');
-  });
-
-  it('converts USD to INR at the single shared rate', () => {
-    expect(USD_TO_INR).toBe(85);
-    expect(convertFromUsd(10, 'INR')).toBe(850);
-    expect(convertFromUsd(10, 'USD')).toBe(10);
-  });
-
-  it('formats Indian prices with the rupee symbol and Indian grouping', () => {
-    expect(formatPrice(89, 'India')).toBe('\u20b97,565.00');
-    expect(formatPrice(123456 / 85, 'India')).toBe('\u20b91,23,456.00');
-    expect(formatCurrency(7565, 'INR')).toBe('\u20b97,565.00');
-  });
-
-  it('formats USD prices unchanged for other countries', () => {
-    expect(formatPrice(89, 'United States')).toBe('$89.00');
-    expect(formatPrice(89, 'France')).toBe('$89.00');
-  });
-
-  it('converts cart totals into order currency with consistent totals', () => {
-    const totals = {
-      subtotal: 40,
-      tax: 8.45,
-      shipping: 6.95,
-      total: 55.4,
-      itemCount: 2,
-    };
-    const converted = convertTotalsForCountry(totals, 'India');
-
-    expect(converted.subtotal).toBe(3400);
-    expect(converted.shipping).toBe(590.75);
-    expect(converted.tax).toBe(718.25);
-    expect(converted.total).toBe(4709);
-    expect(convertTotalsForCountry(totals, 'United States')).toEqual(totals);
+describe('formatPrice', () => {
+  it('formats plain rupee amounts with the Indian grouping and no decimals', () => {
+    expect(formatPrice(18999)).toBe('\u20b918,999');
+    expect(formatPrice(123456)).toBe('\u20b91,23,456');
+    expect(formatPrice(99)).toBe('\u20b999');
   });
 });

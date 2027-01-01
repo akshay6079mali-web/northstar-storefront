@@ -1,21 +1,11 @@
 ﻿import type { ReactNode } from 'react';
 import { getTaxRule } from '@/lib/cart-calculations';
-import {
-  convertTotalsForCountry,
-  convertTotalsForCurrency,
-  formatCurrency,
-  getCurrencyForCountry,
-  type Currency,
-} from '@/lib/region';
+import { formatPrice } from '@/lib/price';
 import { cn } from '@/lib/utils';
 import type { CartTotals } from '@/services/contracts';
 
 interface OrderSummaryProps {
   totals: CartTotals;
-  /** Country selected at checkout. Cart page omits it and stays in USD. */
-  country?: string;
-  /** Display currency selected globally (cart page). Checkout uses country instead. */
-  currency?: Currency;
   children?: ReactNode;
   className?: string;
   showTitle?: boolean;
@@ -23,18 +13,13 @@ interface OrderSummaryProps {
 
 export function OrderSummary({
   totals,
-  country = 'United States',
-  currency: currencyOverride,
   children,
   className,
   showTitle = true,
 }: OrderSummaryProps) {
-  const currency = currencyOverride ?? getCurrencyForCountry(country);
-  const displayTotals = currencyOverride
-    ? convertTotalsForCurrency(totals, currencyOverride)
-    : convertTotalsForCountry(totals, country);
-  const taxLabel = getTaxRule(country).label;
-  const money = (value: number) => formatCurrency(value, currency);
+  const displayTotals = totals;
+  const taxLabel = getTaxRule().label;
+  const money = (value: number) => formatPrice(value);
 
   return (
     <aside

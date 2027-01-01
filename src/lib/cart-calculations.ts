@@ -1,4 +1,3 @@
-import { getCountryCode } from '@/lib/region';
 import type { CartItem, CartTotals } from '@/services/contracts';
 
 export interface TaxRule {
@@ -8,31 +7,26 @@ export interface TaxRule {
   taxShipping: boolean;
 }
 
-/** Tax rules keyed by ISO country code. Add new countries here to extend. */
-export const TAX_RULES: Record<string, TaxRule> = {
-  US: { rate: 0.08, label: 'Estimated tax', taxShipping: false },
-  IN: { rate: 0.18, label: 'GST (18%)', taxShipping: true },
+export const GST_RATE = 0.18;
+
+export const TAX_RULE: TaxRule = {
+  rate: GST_RATE,
+  label: 'GST (18%)',
+  taxShipping: true,
 };
 
-export const DEFAULT_TAX_RULE: TaxRule = {
-  rate: 0.08,
-  label: 'Estimated tax',
-  taxShipping: false,
-};
+export const TAX_RATE = TAX_RULE.rate;
+export const FREE_SHIPPING_THRESHOLD = 999;
+export const STANDARD_SHIPPING = 99;
 
-/** US rate kept for backwards compatibility with existing imports. */
-export const TAX_RATE = DEFAULT_TAX_RULE.rate;
-export const FREE_SHIPPING_THRESHOLD = 75;
-export const STANDARD_SHIPPING = 6.95;
-
-export function getTaxRule(country: string): TaxRule {
-  return TAX_RULES[getCountryCode(country)] ?? DEFAULT_TAX_RULE;
+export function getTaxRule(): TaxRule {
+  return TAX_RULE;
 }
 
-export function calculateTotals(items: CartItem[], country = 'United States'): CartTotals {
+export function calculateTotals(items: CartItem[]): CartTotals {
   const subtotal = items.reduce((sum, item) => sum + item.price * item.quantity, 0);
   const shipping = subtotal === 0 || subtotal >= FREE_SHIPPING_THRESHOLD ? 0 : STANDARD_SHIPPING;
-  const rule = getTaxRule(country);
+  const rule = getTaxRule();
   const taxableBase = rule.taxShipping ? subtotal + shipping : subtotal;
   const tax = Math.round(taxableBase * rule.rate * 100) / 100;
   const total = Math.round((subtotal + tax + shipping) * 100) / 100;
