@@ -81,6 +81,10 @@ export interface RegisterInput {
   password: string;
 }
 
+export interface GoogleLoginInput {
+  idToken: string;
+}
+
 export interface Address {
   fullName: string;
   email: string;

@@ -19,6 +19,14 @@ export function useRegister() {
   });
 }
 
+export function useGoogleLogin() {
+  const setSession = useAuthStore((state) => state.setSession);
+  return useMutation({
+    mutationFn: () => authService.loginWithGoogle(),
+    onSuccess: (session) => setSession(session),
+  });
+}
+
 export function useLogout() {
   const logout = useAuthStore((state) => state.logout);
   const queryClient = useQueryClient();

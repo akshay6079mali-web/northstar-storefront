@@ -93,7 +93,7 @@ export function ProductImage({
         }
       }}
       onLoad={() => setFailedSrc(null)}
-      className={cn('object-cover', className)}
+      className={cn('object-cover object-center', className)}
     />
   );
 }

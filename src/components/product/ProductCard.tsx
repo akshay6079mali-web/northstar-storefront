@@ -73,8 +73,8 @@ export function ProductCard({ product, className }: ProductCardProps) {
       </div>
 
       <div className="flex flex-1 flex-col pt-4">
-        <div className="flex items-start justify-between gap-3">
-          <div>
+        <div className="flex flex-col gap-1.5 sm:flex-row sm:items-start sm:justify-between sm:gap-3">
+          <div className="min-w-0">
             <p className="mb-1 text-[11px] uppercase tracking-[0.14em] text-muted">
               {product.categorySlug}
             </p>
@@ -87,17 +87,17 @@ export function ProductCard({ product, className }: ProductCardProps) {
               </Link>
             </h3>
           </div>
-          <div className="shrink-0 pt-0.5">
+          <div className="min-w-0 sm:shrink-0 sm:pt-0.5">
             <Price product={product} size="sm" />
           </div>
         </div>
-        <div className="mt-2.5 flex items-center justify-between gap-2">
+        <div className="mt-2.5 flex flex-col gap-2 min-[400px]:flex-row min-[400px]:items-center min-[400px]:justify-between">
           <RatingStars rating={product.rating} reviewCount={product.reviewCount} />
           <button
             type="button"
             onClick={handleAdd}
             disabled={product.stock === 0}
-            className="text-xs font-medium text-muted underline decoration-transparent underline-offset-4 transition-colors hover:text-accent hover:decoration-accent disabled:cursor-not-allowed disabled:opacity-50 sm:hidden"
+            className="w-full text-xs font-medium text-muted underline decoration-transparent underline-offset-4 transition-colors hover:text-accent hover:decoration-accent disabled:cursor-not-allowed disabled:opacity-50 min-[400px]:w-auto sm:hidden"
             aria-label={`Add ${product.name} to bag`}
           >
             Add to bag

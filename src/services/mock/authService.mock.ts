@@ -18,6 +18,13 @@ const seedUsers: MockUserRecord[] = [
     password: 'demo1234',
     createdAt: '2026-01-14T10:00:00.000Z',
   },
+  {
+    id: 'user_google_demo',
+    name: 'Demo Google User',
+    email: 'google.demo@northstar.co',
+    password: '',
+    createdAt: '2026-02-01T09:00:00.000Z',
+  },
 ];
 
 function loadUsers(): MockUserRecord[] {
@@ -77,6 +84,25 @@ export const authServiceMock: AuthService = {
     };
 
     writeStorage(USERS_KEY, [...users, user]);
+    return { user: toPublicUser(user), token: makeToken(user.id) };
+  },
+
+  async loginWithGoogle(): Promise<AuthSession> {
+    await delay(650);
+    const users = loadUsers();
+    let user = users.find((candidate) => candidate.id === 'user_google_demo');
+
+    if (!user) {
+      user = {
+        id: 'user_google_demo',
+        name: 'Demo Google User',
+        email: 'google.demo@northstar.co',
+        password: '',
+        createdAt: '2026-02-01T09:00:00.000Z',
+      };
+      writeStorage(USERS_KEY, [...users, user]);
+    }
+
     return { user: toPublicUser(user), token: makeToken(user.id) };
   },
 

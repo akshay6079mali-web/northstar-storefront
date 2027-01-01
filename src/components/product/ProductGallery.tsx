@@ -43,13 +43,13 @@ export function ProductGallery({ images, productName }: ProductGalleryProps) {
           ))}
         </div>
       )}
-      <div className="order-1 overflow-hidden rounded-lg bg-stone-100 sm:order-2">
+      <div className="order-1 aspect-square overflow-hidden rounded-lg bg-stone-100 sm:order-2">
         <ProductImage
           src={activeImage}
           alt={`${productName} — image ${activeIndex + 1}`}
           name={productName}
           priority
-          className="aspect-square w-full"
+          className="h-full w-full object-cover object-center"
         />
       </div>
     </div>

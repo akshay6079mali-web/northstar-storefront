@@ -5,6 +5,7 @@ import { Link, Navigate, useNavigate, useSearchParams } from 'react-router-dom';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
 import { AuthLayout } from '@/features/auth/components/AuthLayout';
+import { GoogleSignInButton } from '@/features/auth/components/GoogleSignInButton';
 import { useRegister } from '@/features/auth/hooks/useAuth';
 import { Button } from '@/components/ui/Button';
 import { Field, Input } from '@/components/ui/Field';
@@ -111,6 +112,14 @@ export function RegisterPage() {
           {serverError}
         </div>
       ) : null}
+
+      <GoogleSignInButton redirect={redirect} disabled={isSubmitting} />
+
+      <div className="my-5 flex items-center gap-3" aria-hidden="true">
+        <span className="h-px flex-1 bg-line" />
+        <span className="text-[11px] uppercase tracking-[0.14em] text-muted">or</span>
+        <span className="h-px flex-1 bg-line" />
+      </div>
 
       <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-4">
         <Field id="name" label="Full name" error={errors.name?.message}>

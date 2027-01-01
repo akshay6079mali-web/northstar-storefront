@@ -71,6 +71,16 @@ Open <http://localhost:5173>.
 | --- | --- | --- |
 | `VITE_USE_MOCK` | `true` | Use the in-browser mock services. Set to `false` to call a real API |
 | `VITE_API_BASE_URL` | _(empty)_ | Base URL of the backend when `VITE_USE_MOCK=false` |
+| `VITE_GOOGLE_CLIENT_ID` | _(empty)_ | Google OAuth client ID (unused while mock mode is on) |
+
+### Enabling real Google login
+
+The "Continue with Google" button currently signs in a demo Google user via the mock service. To wire up real Google OAuth:
+
+1. Create an OAuth 2.0 client ID (Web application) in the [Google Cloud Console](https://console.cloud.google.com/apis/credentials).
+2. Add your authorized JavaScript origins (e.g. `http://localhost:5173` and your production domain).
+3. Set `VITE_GOOGLE_CLIENT_ID` in your environment, implement the Google Identity Services token flow in the UI, and set `VITE_USE_MOCK=false`.
+4. On your backend, implement `POST /auth/google`: verify the received `idToken` with Google and return the app's session/JWT (`{ user, token }`).
 
 ## Project structure
 
